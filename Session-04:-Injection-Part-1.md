@@ -1,5 +1,12 @@
 # SQL Injection
 
+### RESOURCES
+https://portswigger.net/support/configuring-your-browser-to-work-with-burp
+https://portswigger.net/support/checking-your-browser-proxy-configuration
+https://portswigger.net/support/installing-burp-suites-ca-certificate-in-your-browser
+
+***
+
 In this session we'll explain what SQL injection is, describe some common examples, explain how to find and exploit various kinds of SQL injection vulnerabilities, and summarize how to prevent SQL injection.
 
 ### What is SQL injection
