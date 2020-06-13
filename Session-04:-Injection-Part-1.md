@@ -9,7 +9,7 @@ https://portswigger.net/support/installing-burp-suites-ca-certificate-in-your-br
 
 In this session we'll explain what SQL injection is, describe some common examples, explain how to find and exploit various kinds of SQL injection vulnerabilities, and summarize how to prevent SQL injection.
 
-<span style="color:red">Note:</span> For this session you'll need to use burp so please follow the links in the Resources section to set it up if you haven't done so yet.
+**NOTE:** For this session you'll need to use burp so please follow the links in the Resources section to set it up if you haven't done so yet.
 
 ### What is SQL injection
 
