@@ -28,7 +28,7 @@ Next we'll go through every example to understand it better.
 ### Retrieving hidden data
 Consider a shopping application that displays products in different categories. When the user clicks on the Gifts category, their browser requests the URL:
 
-https://insecure-website.com/products?category=Gifts
+`https://insecure-website.com/products?category=Gifts`
 
 This causes the application to make an SQL query to retrieve details of the relevant products from the database:
 
@@ -44,7 +44,7 @@ The restriction released = 1 is being used to hide products that are not release
 
 The application doesn't implement any defenses against SQL injection attacks, so an attacker can construct an attack like:
 
-https://insecure-website.com/products?category=Gifts'--
+`https://insecure-website.com/products?category=Gifts'--`
 
 This results in the SQL query:
 
@@ -54,7 +54,7 @@ The key thing here is that the double-dash sequence -- is a comment indicator in
 
 Going further, an attacker can cause the application to display all the products in any category, including categories that they don't know about:
 
-https://insecure-website.com/products?category=Gifts'+OR+1=1--
+`https://insecure-website.com/products?category=Gifts'+OR+1=1--`
 
 This results in the SQL query:
 
