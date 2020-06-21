@@ -36,4 +36,5 @@ There are a wide variety of SQL injection vulnerabilities, attacks, and techniqu
 * Blind SQL injection, where the results of a query you control are not returned in the application's responses.
 
 Next we'll go through every example to understand it better.
+use bsuite to 
 
