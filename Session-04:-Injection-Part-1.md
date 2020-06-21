@@ -399,7 +399,7 @@ If you want more you can access [this](https://portswigger.net/web-security/sql-
 
 Although the techniques needed to find and exploit blind SQL injection vulnerabilities are different and more sophisticated than for regular SQL injection, the measures needed to prevent SQL injection are the same regardless of whether the vulnerability is blind or not.
 
-### How to prevent SQL injection
+## How to prevent SQL injection
 
 Most instances of SQL injection can be prevented by using parameterized queries (also known as prepared statements) instead of string concatenation within the query.
 
