@@ -13,7 +13,7 @@ https://portswigger.net/web-security/sql-injection/cheat-sheet
 
 In this session we'll explain what SQL injection is, describe some common examples, explain how to find and exploit various kinds of SQL injection vulnerabilities, and summarize how to prevent SQL injection.
 
-**NOTE:** _**For this session you'll need to use burp so please follow the links in the Resources section to set it up if you haven't done so yet.**_
+**NOTE:** _**For this session you'll need to use burp suite so please follow the links in the Resources section to set it up if you haven't done so yet.**_
 
 ## What is SQL injection
 
