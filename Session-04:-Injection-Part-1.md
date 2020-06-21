@@ -294,3 +294,131 @@ This might return output like the following, confirming that the database is Mic
 https://portswigger.net/web-security/sql-injection/examining-the-database/lab-querying-database-version-oracle
 
 https://portswigger.net/web-security/sql-injection/examining-the-database/lab-querying-database-version-mysql-microsoft
+
+## Blind SQL injection vulnerabilities
+
+In this section, we'll describe what blind SQL injection is, explain various techniques for finding and exploiting blind SQL injection vulnerabilities.
+
+### What is blind SQL injection?
+Blind SQL injection arises when an application is vulnerable to SQL injection, but its HTTP responses do not contain the results of the relevant SQL query or the details of any database errors.
+
+With blind SQL injection vulnerabilities, many techniques such as UNION attacks are not effective, because they rely on being able to see the results of the injected query within the application's responses. It is still possible to exploit blind SQL injection to access unauthorized data, but different techniques must be used.
+
+### Exploiting blind SQL injection by triggering conditional responses
+
+Consider an application that uses tracking cookies to gather analytics about usage. Requests to the application include a cookie header like this:
+
+`Cookie: TrackingId=u5YD3PapBcR4lN3e7Tj4`
+
+When a request containing a TrackingId cookie is processed, the application determines whether this is a known user using an SQL query like this:
+
+`SELECT TrackingId FROM TrackedUsers WHERE TrackingId = 'u5YD3PapBcR4lN3e7Tj4'`
+
+This query is vulnerable to SQL injection, but the results from the query are not returned to the user. However, the application does behave differently depending on whether the query returns any data. If it returns data (because a recognized TrackingId was submitted), then a "Welcome back" message is displayed within the page.
+
+This behavior is enough to be able to exploit the blind SQL injection vulnerability and retrieve information, by triggering different responses conditionally, depending on an injected condition. To see how this works, suppose that two requests are sent containing the following TrackingId cookie values in turn:
+
+`xyz' UNION SELECT 'a' WHERE 1=1--`
+`xyz' UNION SELECT 'a' WHERE 1=2--`
+
+The first of these values will cause the query to return results, because the injected or 1=1 condition is true, and so the "Welcome back" message will be displayed. Whereas the second value will cause the query to not return any results, because the injected condition is false, and so the "Welcome back" message will not be displayed. This allows us to determine the answer to any single injected condition, and so extract data one bit at a time.
+
+For example, suppose there is a table called Users with the columns Username and Password, and a user called Administrator. We can systematically determine the password for this user by sending a series of inputs to test the password one character at a time.
+
+To do this, we start with the following input:
+
+`xyz' UNION SELECT 'a' FROM Users WHERE Username = 'Administrator' and SUBSTRING(Password, 1, 1) > 'm'--`
+
+This returns the "Welcome back" message, indicating that the injected condition is true, and so the first character of the password is greater than m.
+
+Next, we send the following input:
+
+`xyz' UNION SELECT 'a' FROM Users WHERE Username = 'Administrator' and SUBSTRING(Password, 1, 1) > 't'--`
+
+This does not return the "Welcome back" message, indicating that the injected condition is false, and so the first character of the password is not greater than t.
+
+Eventually, we send the following input, which returns the "Welcome back" message, thereby confirming that the first character of the password is s:
+
+`xyz' UNION SELECT 'a' FROM Users WHERE Username = 'Administrator' and SUBSTRING(Password, 1, 1) = 's'--`
+
+We can continue this process to systematically determine the full password for the Administrator user.
+
+Note: The SUBSTRING function is called SUBSTR on some types of database. For more details, see the [SQL injection cheat sheet](https://portswigger.net/web-security/sql-injection/cheat-sheet)
+
+### TASK
+
+https://portswigger.net/web-security/sql-injection/blind/lab-conditional-responses
+
+### Inducing conditional responses by triggering SQL errors
+
+In the preceding example, suppose instead that the application carries out the same SQL query, but does not behave any differently depending on whether the query returns any data. The preceding technique will not work, because injecting different Boolean conditions makes no difference to the application's responses.
+
+In this situation, it is often possible to induce the application to return conditional responses by triggering SQL errors conditionally, depending on an injected condition. This involves modifying the query so that it will cause a database error if the condition is true, but not if the condition is false. Very often, an unhandled error thrown by the database will cause some difference in the application's response (such as an error message), allowing us to infer the truth of the injected condition.
+
+To see how this works, suppose that two requests are sent containing the following TrackingId cookie values in turn:
+
+`xyz' UNION SELECT CASE WHEN (1=2) THEN 1/0 ELSE NULL END--`
+`xyz' UNION SELECT CASE WHEN (1=1) THEN 1/0 ELSE NULL END--`
+
+These inputs use the CASE keyword to test a condition and return a different expression depending on whether the expression is true. With the first input, the case expression evaluates to NULL, which does not cause any error. With the second input, it evaluates to 1/0, which causes a divide-by-zero error. Assuming the error causes some difference in the application's HTTP response, we can use this difference to infer whether the injected condition is true.
+
+Using this technique, we can retrieve data in the way already described, by systematically testing one character at a time:
+
+`xyz' union select case when (username = 'Administrator' and SUBSTRING(password, 1, 1) > 'm') then 1/0 else null end from users--`
+
+### TASK 
+
+https://portswigger.net/web-security/sql-injection/blind/lab-conditional-errors 
+
+### Exploiting blind SQL injection by triggering time delays
+
+In the preceding example, suppose that the application now catches database errors and handles them gracefully. Triggering a database error when the injected SQL query is executed no longer causes any difference in the application's response, so the preceding technique of inducing conditional errors will not work.
+
+In this situation, it is often possible to exploit the blind SQL injection vulnerability by triggering time delays conditionally, depending on an injected condition. Because SQL queries are generally processed synchronously by the application, delaying the execution of an SQL query will also delay the HTTP response. This allows us to infer the truth of the injected condition based on the time taken before the HTTP response is received.
+
+The techniques for triggering a time delay are highly specific to the type of database being used. On Microsoft SQL Server, input like the following can be used to test a condition and trigger a delay depending on whether the expression is true:
+
+`'; IF (1=2) WAITFOR DELAY '0:0:10'--`
+`'; IF (1=1) WAITFOR DELAY '0:0:10'--`
+
+The first of these inputs will not trigger a delay, because the condition 1=2 is false. The second input will trigger a delay of 10 seconds, because the condition 1=1 is true.
+
+Using this technique, we can retrieve data in the way already described, by systematically testing one character at a time:
+
+`'; IF (SELECT COUNT(username) FROM Users WHERE username = 'Administrator' AND SUBSTRING(password, 1, 1) > 'm') = 1 WAITFOR DELAY '0:0:{delay}'--`
+
+### TASKS
+
+https://portswigger.net/web-security/sql-injection/blind/lab-time-delays
+
+https://portswigger.net/web-security/sql-injection/blind/lab-time-delays-info-retrieval
+
+If you want more you can access [this](https://portswigger.net/web-security/sql-injection/blind) link and go to this section to solve the tasks: _**Exploiting blind SQL injection using out-of-band (OAST) techniques**_
+
+### How to prevent **blind** SQL injection attacks?
+
+Although the techniques needed to find and exploit blind SQL injection vulnerabilities are different and more sophisticated than for regular SQL injection, the measures needed to prevent SQL injection are the same regardless of whether the vulnerability is blind or not.
+
+### How to prevent SQL injection
+
+Most instances of SQL injection can be prevented by using parameterized queries (also known as prepared statements) instead of string concatenation within the query.
+
+The following code is vulnerable to SQL injection because the user input is concatenated directly into the query:
+
+`String query = "SELECT * FROM products WHERE category = '"+ input + "'";`
+
+`Statement statement = connection.createStatement();`
+
+`ResultSet resultSet = statement.executeQuery(query);`
+
+This code can be easily rewritten in a way that prevents the user input from interfering with the query structure:
+
+`PreparedStatement statement = connection.prepareStatement("SELECT * FROM products WHERE category = ?");`
+
+`statement.setString(1, input);`
+
+`ResultSet resultSet = statement.executeQuery();`
+
+Parameterized queries can be used for any situation where untrusted input appears as data within the query, including the WHERE clause and values in an INSERT or UPDATE statement. They can't be used to handle untrusted input in other parts of the query, such as table or column names, or the ORDER BY clause. Application functionality that places untrusted data into those parts of the query will need to take a different approach, such as white-listing permitted input values, or using different logic to deliver the required behavior.
+
+For a parameterized query to be effective in preventing SQL injection, the string that is used in the query must always be a hard-coded constant, and must never contain any variable data from any origin. Do not be tempted to decide case-by-case whether an item of data is trusted, and continue using string concatenation within the query for cases that are considered safe. It is all too easy to make mistakes about the possible origin of data, or for changes in other code to violate assumptions about what data is tainted.
