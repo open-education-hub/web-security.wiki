@@ -263,3 +263,37 @@ Access the page via browser http://localhost.
 The value of the sandbox attribute can either be just sandbox (then all restrictions are applied), or a space-separated list of pre-defined values that will REMOVE the particular restrictions
 
 
+### Talking to web sites
+
+Let's go through the basics of how HTTP requests are made, using telnet to form requests. First, let's connect to the vulnerable web server:
+
+user@hostname~#: telnet 141.85.224.157 80
+
+Now let's issue a simple GET. The request is composed of:
+
+* GET <path> <http-version>
+* followed by other header contents
+* followed by an additional newline, indicating the end of the request.
+
+_Please note the above bullet points and the fact that you need to provide an additional newline to indicate the end of the request._
+
+GET / HTTP/1.0
+
+HEAD / HTTP/1.0
+
+POST / HTTP/1.0
+
+The server's response contains:
+
+* A status code (200 OK in our case)
+* Date information and information about the server
+* Encoding and other info about the data, i.e. it's MIME-type
+* The length of the data
+* The actual data
+
+# Exercises
+
+**[1]** The below image represents a snippet with DevTools containing information about a web application. What can you discover in the next two images ? Is there any useful information from a security point of view ?
+
+![inspect-element](https://drive.google.com/uc?export=view&id=17xxCWiNyMQtCec5tRYU-lNOk4vwr9EUV)
+
