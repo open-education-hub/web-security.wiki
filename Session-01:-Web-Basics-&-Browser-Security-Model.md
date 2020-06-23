@@ -55,14 +55,14 @@ The client (the browser) receives the response
 
 ### Basic format of the request:
 
-VERB /resource/locator HTTP/1.1
-Header1: Value1
-Header2: Value2
-…
-
-<Body of the request>
-
-Header is separated from the body by 2 CRLF sequences
+VERB /resource/locator HTTP/1.1  
+Header1: Value1  
+Header2: Value2  
+…  
+  
+<Body of the request>  
+  
+Header is separated from the body by 2 CRLF sequences  
 
 
 ### Request Headers:
