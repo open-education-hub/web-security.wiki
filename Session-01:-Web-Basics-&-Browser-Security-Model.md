@@ -103,11 +103,11 @@ The XHR Object is the underlying concept of AJAX and JSON:
 
 ### HTTP Response Codes
 
-1xx -> Informational responses
-2xx -> Successful responses
-3xx -> Redirects
-4xx -> Client errors
-5xx -> Server errors
+* 1xx -> Informational responses
+* 2xx -> Successful responses
+* 3xx -> Redirects
+* 4xx -> Client errors
+* 5xx -> Server errors
 
 xx = [00, 01 … 99]
 
