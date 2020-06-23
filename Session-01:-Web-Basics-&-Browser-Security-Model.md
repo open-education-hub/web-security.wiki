@@ -303,6 +303,8 @@ The server's response contains:
 
 ![inspect-element](https://drive.google.com/uc?export=view&id=17xxCWiNyMQtCec5tRYU-lNOk4vwr9EUV)
 
+https://imgur.com/a/47j3r5Y
+
 **[2]** [Cockroach](https://sss-ctf.security.cs.pub.ro/challenges?category=web-sessions)  
 **[3]** [Gimme](https://sss-ctf.security.cs.pub.ro/challenges?category=web-sessions)  
 **[4]** [Surprise](https://sss-ctf.security.cs.pub.ro/challenges?category=web-sessions)  
