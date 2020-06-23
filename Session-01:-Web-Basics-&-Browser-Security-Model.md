@@ -124,3 +124,78 @@ A URL incorporates the domain name, along with other detailed information, to cr
 Special characters are encoded as hex:
 * %0A = newline
 * %20 or + = space, %2B = + (special exception)
+
+## Browser
+
+A web browser (commonly referred to as a browser) is a software application for accessing information on the World Wide Web. When a user requests a web page from a particular website, the web browser retrieves the necessary content from a web server and then displays the page on the screen.
+
+A list of Web Browsers: Google Chrome, Mozilla Firefox, Edge, Internet Explorer, Safari, Opera, Netscape, etc.
+
+### Browser execution model
+Each browser windows or frame:
+* Loads content
+* Renders it
+    * Processes HTML and scripts to display page
+    * May involve images, subframes, etc.
+* Responds to events such as:
+    * User actions: OnClick, OnMouseover
+    * Rendering: OnLoad, OnBeforeUnload
+    * Timing: setTimeout(), clearTimeout()
+
+![browser-analogy](https://drive.google.com/uc?export=view&id=1BKTl3hD1MAWFfIVCBkfFbsu2RGnVar94)
+
+
+Examples of browser vulnerabilities:
+* Google Chrome
+    * CVE-2019-5795 https://nvd.nist.gov/vuln/detail/CVE-2019-5795
+* Mozilla Firefox 
+    * CVE-2019-11716 https://nvd.nist.gov/vuln/detail/CVE-2019-11716
+
+
+## DOM (Document Object Model)
+
+The Document Object Model connects web pages to scripts or programming languages by representing the structure of a document—such as the HTML representing a web page—in memory. Usually, that means JavaScript, although modeling HTML, SVG, or XML documents as objects are not part of the core JavaScript language, as such.
+
+Object-oriented interface used to read and write docs
+* Web page in HTML in structured data
+* DOM provides representation of this hierarchy
+
+The DOM represents a document with a logical tree. Each branch of the tree ends in a node, and each node contains objects. DOM methods allow programmatic access to the tree. With them, you can change the document's structure, style, or content.
+
+Nodes can also have event handlers attached to them. Once an event is triggered, the event handlers get executed. DOM (Document Object Model) - is an ‘application programming interface’. Use the DOM when we interact with web pages.
+* Add content to a HTML document
+* Delete content from a HTML document
+* Change Content on a HTML document
+
+Every element within your document is an object: <head> tag, <body> tag, etc. are objects etc.  Javascript - we can call methods on objects, we can call properties on objects in order to change the objects.
+
+![DOM](https://drive.google.com/uc?export=view&id=1vXTZt-mJEM5rDUYjNLUflKWBZMCBOi9Y)
+
+We can introduce nodes - all objects are nodes. We can change the nodes, we can interact with them, create Animations, validations, etc.
+
+The Document interface represents any web page loaded in the browser and serves as an entry point into the web page's content, which is the DOM tree. The DOM tree includes elements such as <body> and <table>, among many others. It provides functionality globally to the document, like how to obtain the page's URL and create new elements in the document.
+
+**DOM**
+* Object-oriented interface used to read and write docs
+* Web page in HTML is structured data
+* DOM provides representation of this hierarchy
+
+**Examples**
+* Properties: document.alinkColor, document.URL, document.forms[ ], document.links[], document.anchors[ ]
+* Methods: document.write(document.referrer)
+
+**Includes Browser Object Model (BOM)**
+* window, document, frames[], history, location, navigator (type
+and version of browser)
+
+## MIME (Multipurpose Internet Mail Extensions)
+
+MIME is a specification for the format of non-text e-mail attachments that allows the attachment to be sent over the Internet. MIME allows your mail client or Web browser to send and receive things like spreadsheets and audio, video and graphics files via Internet mail.  By default, many web servers are configured to report a MIME type of text/plain or application/octet-stream for unknown content types. As new content types are invented or added to web servers, web administrators may fail to add the new MIME types to their web server's configuration. This is a major source of problems for users of Gecko-based browsers, which respect the MIME types as reported by web servers and web applications.
+
+**MIME Sniffing** - The browser will often not just look at the Content-Type header that the server is passing, but also the contents of the page. If it looks enough like HTML, it’ll be parsed as HTML. => This led to IE 6/7-era bugs where image and text files containing HTML tags would execute as HTML (not so common anymore) - history
+
+**Encoding Sniffing** - the encoding used on a document will be sniffed by browsers. If you don’t specify an encoding for an HTML document, the browser will apply heuristics to determine it. If you are able to control the way the browser decodes text, you may be able to alter the parsing.
+
+## Security Mechanism
+
+
