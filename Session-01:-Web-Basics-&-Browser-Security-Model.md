@@ -17,3 +17,36 @@ While the client is provided with HTML, JavaScript, CSS pages, modern web applic
 
 ![Client - Server](https://drive.google.com/uc?export=view&id=1X004Kae-Z-h4H8XyKiF-WDPJF3Agk2e2)
 
+# Web Applications Today
+
+Dynamic websites provide tailored user experience based on information known or given by the user. The user usually has to authenticate to access the website and is authorized to use services it provides. In this case, the dynamic website contains information about the user, and there is therefore a great deal more for the attacker to steal. The fundamental difference to static web pages is that a dynamic webpage/website contains functionality that can be compromised. Breaching the security of the server itself is no longer necessary. It is sufficient to discover the security hole in the dynamic website functionality. We therefore need to look at the security of a web application itself. A dynamic website can be considered to be a web application.
+
+Web applications introduce a new range of threats, or a new security perimeter, to put it another way. Depending on the setup, web applications are commonly located in an internal network or in the demilitarized zone, which therefore renders network level defenses ineffective. Network, services and operating system level defenses may have been perfectly set in place, but the system would still be vulnerable to a break-in. Web applications commonly interact with internal systems, such as database servers. The network level firewall could be blocking all traffic, but for web applications it will have to allow HTTP and HTTPS traffic. An attacker might therefore be able to bypass all network level defenses
+
+# Types of Vulnerabilities 
+
+These days, web applications are very complex being composed of multiple libraries, frameworks and using multiple external services. Each component can have vulnerabilities.
+Types of vulnerabilities:
+* System vulnerabilities - applications or services that run inside an Operating System or an Operating System vulnerability
+* Runtime vulnerabilities - when one of the components (frameworks such as PHP, Java, Python, WordPress, etc.) of the web application is vulnerable lead to a risk.
+* Browser vulnerabilities - occasionally attackers will discover a vulnerability in the browser itself that allows execution of arbitrary binary code when a user simply visits a compromised site. Browsers are complex pieces of machinery with many subsystems (HTML rendering, JavaScript engine, CSS parser, image parsers, etc.), and a small coding mistake in any of these systems could offer malicious code just enough of a foothold to get running
+* Vulnerabilities in web application implementation - here we can talk about OWASP Top Ten vulnerabilities
+
+In this Practical Software Exploitation we will focus mainly on the web applications implementation vulnerabilities.
+
+# HTTP (Hypertext Transfer Protocol)
+
+## HTTP Request / Response
+
+Communication between clients and servers is done by requests and responses:
+
+A client (a browser) sends an HTTP request to the web
+An web server receives the request
+The server runs an application to process the request
+The server returns an HTTP response (output) to the browser
+The client (the browser) receives the response
+
+![HTTP - Request](https://drive.google.com/uc?export=view&id=1g62ylxoatBomcgcKNqm1EwiiF_KPBCqI)
+
+![HTTP - Response](https://drive.google.com/uc?export=view&id=1YR9TqYFtgaVBDrTyHFRS2CTA01fKyNT4)
+
