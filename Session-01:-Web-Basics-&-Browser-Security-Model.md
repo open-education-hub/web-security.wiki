@@ -296,7 +296,7 @@ The server's response contains:
 
 # Exercises
 
-**[1]** The below image represents a snippet with DevTools containing information about a web application. What can you discover in the next two images ? Is there any useful information from a security point of view ?
+**[1]** The below image represents a snippet with DevTools containing information about a web application. What can you discover in the next two images ? Is there any useful information from a security point of view ? Write the answer to the instructor.
 
 ![inspect-element](https://drive.google.com/uc?export=view&id=17xxCWiNyMQtCec5tRYU-lNOk4vwr9EUV)
 
