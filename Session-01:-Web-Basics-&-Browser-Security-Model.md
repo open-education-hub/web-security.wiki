@@ -50,3 +50,64 @@ The client (the browser) receives the response
 
 ![HTTP - Response](https://drive.google.com/uc?export=view&id=1YR9TqYFtgaVBDrTyHFRS2CTA01fKyNT4)
 
+### Basic format of the request:
+
+VERB /resource/locator HTTP/1.1
+Header1: Value1
+Header2: Value2
+…
+
+<Body of the request>
+
+Header is separated from the body by 2 CRLF sequences
+
+
+### Request Headers:
+
+**Host:** Indicates the desired host handling the request
+**Accept:** Indicates what MIME type(s) are accepted by the client; often used to specify JSON or XML output for web-services
+**Cookie:** Passes cookie data to the server
+**Referer:** Page leading to this request (note: this is not passed to other servers when using HTTPS on the origin)
+**Authorization:** Used for ‘basic auth’ pages (mainly). Takes the form “Basic <base64’d username:password>”
+
+
+### HTTP Request Circle
+
+A typical HTTP request / response circle:
+
+The browser requests an HTML page. The server returns an HTML file.
+The browser requests a style sheet. The server returns a CSS file.
+The browser requests a JPEG image. The server returns a JPG file.
+The browser requests JavaScript code. The server returns a JS file
+The browser requests data. The server returns data (in XML or JSON).
+
+### XHR - XML Http Request
+
+All browsers have a built-in XMLHttpRequest Object (XHR).
+
+XHR is a JavaScript object that is used to transfer data between a web browser and a web server.
+
+XHR is often used to request and receive data for the purpose of modifying a web page.
+
+Despite the XML and Http in the name, XHR is used with other protocols than HTTP, and the data can be of many different types like HTML, CSS, XML, JSON, and plain text.
+
+The XHR Object is a Web Developers Dream, because you can:
+
+Update a web page without reloading the page
+Request data from a server - after the page has loaded
+Receive data from a server - after the page has loaded
+Send data to a server - in the background
+The XHR Object is the underlying concept of AJAX and JSON:
+
+![XMLHttpRequest](https://drive.google.com/uc?export=view&id=12-9YOQSo48wVitih4r6wQqlQoRssEj7V)
+
+### HTTP Response Codes
+
+1xx -> Informational responses
+2xx -> Successful responses
+3xx -> Redirects
+4xx -> Client errors
+5xx -> Server errors
+
+xx = [00, 01 … 99]
+
