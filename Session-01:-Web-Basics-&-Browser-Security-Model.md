@@ -125,8 +125,8 @@ A URL incorporates the domain name, along with other detailed information, to cr
 ![URL](https://drive.google.com/uc?export=view&id=1ZrRZywT2lVitOI4Nq3Jx6cwlW-tPiTCU)
 
 Special characters are encoded as hex:
-* %0A = newline
-* %20 or + = space, %2B = + (special exception)
+* **%0A** = newline
+* **%20** or + = space, **%2B** = + (special exception)
 
 ## Browser
 
