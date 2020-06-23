@@ -217,10 +217,12 @@ Windows may contain frames from different sources
 
 iFrame example:
 
-`<iframe src="simple_iframe.html" width=450 height=100>
+```
+<iframe src="simple_iframe.html" width=450 height=100>
 if you can see this, you browser doesn't understand IFRAME.
 </iframe>
-`
+```
+
 Why use frames?
 * Delegate screen area to content from another source
 * Browser provides isolation based on frames
@@ -250,9 +252,11 @@ When the sandbox attribute is present, and it will:
 
 Add the below HTML code in the same index.html as above:
 
-`<iframe src="sandbox_iframe.html" sandbox width=450 height=100>
+```
+<iframe src="sandbox_iframe.html" sandbox width=450 height=100>
 if you can see this, you browser doesn't understand SANDBOX IFRAME.
-</iframe>`
+</iframe>
+```
 
 Access the page via browser http://localhost.
 
