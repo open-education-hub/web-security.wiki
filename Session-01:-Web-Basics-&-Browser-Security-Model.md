@@ -270,7 +270,9 @@ The value of the sandbox attribute can either be just sandbox (then all restrict
 
 Let's go through the basics of how HTTP requests are made, using telnet to form requests. First, let's connect to the vulnerable web server:
 
+```
 user@hostname~#: telnet 141.85.224.157 80
+```
 
 Now let's issue a simple GET. The request is composed of:
 
