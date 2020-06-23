@@ -297,3 +297,4 @@ The server's response contains:
 
 ![inspect-element](https://drive.google.com/uc?export=view&id=17xxCWiNyMQtCec5tRYU-lNOk4vwr9EUV)
 
+**[2]** [https://sss-ctf.security.cs.pub.ro/challenges?category=web-sessions](Cockroach)
