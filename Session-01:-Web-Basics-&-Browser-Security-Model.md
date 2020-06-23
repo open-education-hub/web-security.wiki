@@ -14,3 +14,6 @@ The design of web applications, and their security in particular is influenced b
 While POST hides variables from the URL, it does not provide any communication security. HTTPS is still required to send confidential data (e.g. passwords) to the server.
 
 While the client is provided with HTML, JavaScript, CSS pages, modern web applications are implemented using general-purpose scripting or programming languages, e.g. PHP, Java, Python, Ruby, etc. and centralize their data using database systems such as MySQL. Faulty back-end code can in itself provide a more dangerous attack surface to potentially malicious clients.
+
+![Client-Server](https://drive.google.com/file/d/1X004Kae-Z-h4H8XyKiF-WDPJF3Agk2e2/view?usp=sharing)
+
