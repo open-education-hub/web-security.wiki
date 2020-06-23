@@ -300,8 +300,8 @@ The server's response contains:
 
 ![inspect-element](https://drive.google.com/uc?export=view&id=17xxCWiNyMQtCec5tRYU-lNOk4vwr9EUV)
 
-**[2]** [Cockroach](https://sss-ctf.security.cs.pub.ro/challenges?category=web-sessions)
-**[3]** [Gimme](https://sss-ctf.security.cs.pub.ro/challenges?category=web-sessions)
-**[4]** [Surprise](https://sss-ctf.security.cs.pub.ro/challenges?category=web-sessions)
-**[5]** [My Special Name](https://sss-ctf.security.cs.pub.ro/challenges?category=web-sessions)
-**[6]** [Lame Login](https://sss-ctf.security.cs.pub.ro/challenges?category=web-sessions)
+**[2]** [Cockroach](https://sss-ctf.security.cs.pub.ro/challenges?category=web-sessions)  
+**[3]** [Gimme](https://sss-ctf.security.cs.pub.ro/challenges?category=web-sessions)  
+**[4]** [Surprise](https://sss-ctf.security.cs.pub.ro/challenges?category=web-sessions)  
+**[5]** [My Special Name](https://sss-ctf.security.cs.pub.ro/challenges?category=web-sessions)  
+**[6]** [Lame Login](https://sss-ctf.security.cs.pub.ro/challenges?category=web-sessions)  
