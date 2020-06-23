@@ -43,11 +43,11 @@ In this Practical Software Exploitation we will focus mainly on the web applicat
 
 Communication between clients and servers is done by requests and responses:
 
-A client (a browser) sends an HTTP request to the web
-An web server receives the request
-The server runs an application to process the request
-The server returns an HTTP response (output) to the browser
-The client (the browser) receives the response
+* A client (a browser) sends an HTTP request to the web
+* An web server receives the request
+* The server runs an application to process the request
+* The server returns an HTTP response (output) to the browser
+* The client (the browser) receives the response
 
 ![HTTP - Request](https://drive.google.com/uc?export=view&id=1g62ylxoatBomcgcKNqm1EwiiF_KPBCqI)
 
