@@ -1,6 +1,7 @@
 # Introduction
 
-[https://docs.google.com/presentation/d/1koHKcW0UdeG4J_fHsr8X-P39O3dlWhYp0nj7Hmj2q7k/edit?usp=sharing](Session 01 slides)
+[Session 01 slides](https://docs.google.com/presentation/d/1koHKcW0UdeG4J_fHsr8X-P39O3dlWhYp0nj7Hmj2q7k/edit?usp=sharing)    
+
 
 As the World Wide Web's high-level topology consists mainly of personal computing devices (e.g. desktops, laptops, mobile devices) making HTTP requests to web servers, the general field of web security consists of three main sub-fields: client-side security (i.e. browser security), communications security and server-side security, or web application security. This lab and the following will focus on the latter sub-field, although they might provide some general information on the former two.
 
