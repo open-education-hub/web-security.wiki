@@ -198,4 +198,64 @@ MIME is a specification for the format of non-text e-mail attachments that allow
 
 ## Security Mechanism
 
+![BrowserSecurityMechanism](https://drive.google.com/uc?export=view&id=1R-Q0SmpiS0ulbkcT7V3cq4dOR47EkjnZ)
+
+![ComponentsBrowserSecurityPolicy](https://drive.google.com/uc?export=view&id=1L6qROHKPMnUay-TfhDev5jFUIMUTQBiv)
+
+**Same-Origin Policy **
+* backbone of web security today
+* is how the browser restricts a number of security-critical features:
+    * What domains you can contact via XMLHttpRequest
+    * Access to the DOM across separate frames/windows
+
+## Isolation - Frames, HTML Sandboxing
+
+### Frame and iFrame
+Windows may contain frames from different sources
+* Frame: rigid division as part of frameset
+* iFrame: floating inline frame
+
+iFrame example:
+
+`<iframe src="simple_iframe.html" width=450 height=100>
+if you can see this, you browser doesn't understand IFRAME.
+</iframe>
+`
+Why use frames?
+* Delegate screen area to content from another source
+* Browser provides isolation based on frames
+* Parent may work even if frame is broken
+
+In order to play a little bit with iframes follow the next instructions: 
+1. `user@hostname~$: sudo apt install nginx`
+2. Change `index.html` file content with the above code
+3. `user@hostname~$: sudo service nginx start`
+4. Access the browser as http://localhost
+5. Solve the problem in order to see the iframe 
+
+### HTML Sandboxing
+
+The sandbox attribute enables an extra set of restrictions for the content in the iframe.
+
+When the sandbox attribute is present, and it will:
+
+* treat the content as being from a unique origin
+* block form submission
+* block script execution
+* disable APIs
+* prevent links from targeting other browsing contexts
+* prevent content from using plugins (through <embed>, <object>, <applet>, or other)
+* prevent the content to navigate its top-level browsing context
+* block automatically triggered features (such as automatically playing a video or automatically focusing a form control)
+
+Add the below HTML code in the same index.html as above:
+
+`<iframe src="sandbox_iframe.html" sandbox width=450 height=100>
+if you can see this, you browser doesn't understand SANDBOX IFRAME.
+</iframe>`
+
+Access the page via browser http://localhost.
+
+The value of the sandbox attribute can either be just sandbox (then all restrictions are applied), or a space-separated list of pre-defined values that will REMOVE the particular restrictions
+
 
