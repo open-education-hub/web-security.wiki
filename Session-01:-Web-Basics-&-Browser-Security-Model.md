@@ -307,3 +307,4 @@ The server's response contains:
 **[4]** [Surprise](https://sss-ctf.security.cs.pub.ro/challenges?category=web-sessions)  
 **[5]** [My Special Name](https://sss-ctf.security.cs.pub.ro/challenges?category=web-sessions)  
 **[6]** [Lame Login](https://sss-ctf.security.cs.pub.ro/challenges?category=web-sessions)  
+**[7..]** You can play with other challenges on the same platform [here](https://sss-ctf.security.cs.pub.ro/challenges?category=web-sessions)  
