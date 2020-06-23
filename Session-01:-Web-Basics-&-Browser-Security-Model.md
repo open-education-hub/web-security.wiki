@@ -111,3 +111,16 @@ The XHR Object is the underlying concept of AJAX and JSON:
 
 xx = [00, 01 … 99]
 
+### URL (Uniform Resource Locator)
+
+With Hypertext and HTTP, URL is one of the key concepts of the Web. It is the mechanism used by browsers to retrieve any published resource on the web.
+
+URL stands for Uniform Resource Locator. A URL is nothing more than the address of a given unique resource on the Web. In theory, each valid URL points to a unique resource. Such resources can be an HTML page, a CSS document, an image, etc. In practice, there are some exceptions, the most common being a URL pointing to a resource that no longer exists or that has moved. As the resource represented by the URL and the URL itself are handled by the Web server, it is up to the owner of the web server to carefully manage that resource and its associated URL.
+
+A URL incorporates the domain name, along with other detailed information, to create a complete address (or “web address”) to direct a browser to a specific page online called a web page. In essence, it’s a set of directions and every web page has a unique one.
+
+![URL](https://drive.google.com/uc?export=view&id=1ZrRZywT2lVitOI4Nq3Jx6cwlW-tPiTCU)
+
+Special characters are encoded as hex:
+* %0A = newline
+* %20 or + = space, %2B = + (special exception)
