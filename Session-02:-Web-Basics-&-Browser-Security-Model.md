@@ -14,15 +14,27 @@ Next, some of the core functionalities of these tools will be detailed (some nam
 
 * **Elements**: In this tab you can see the HTML structure of the page. On the right panel, you can see the styles applied to each element when selected and add, remove or edit the properties directly from there. This kind of inspection could lead to the discovery of hidden elements which can be toggled into view by altering the CSS code or could lead to the discovery of commented pieces of code which could contain sensitive data. Also, the [DOM](https://github.com/hexcellents/sss-web/wiki/Session-01:-Web-Basics-&-Browser-Security-Model#dom-document-object-model) (Document Object Model) structure of the page can be altered, and elements can be added or removed, such as scripts, input fields, etc. (any element in fact), which means that any JavaScript code used to sanitize user input or perform other functions can be bypassed.
 
-* **Console**: The console prints errors which occurred during page rendering or during any action performed on the page, such as, but not limited to, error loading an image not found, error while performing an asynchronous request to fetch data, missing included file (such as CSS or Javascript files), errors in Javascript code from the included scripts, debug messages left by the developer, etc. The console also has the ability to run any Javascript code by typing it directly there and interacting with the page.
+![Elements - Developer Tools](https://drive.google.com/uc?export=view&id=1sWjWus4y9A_oCugCEGXc4MMuBI8LSD8V)  
 
-* **Sources**: This tab lets you see any file from the loaded in the front-end, such as images, JS, CSS, etc. in an arborescent way. This could be a good tool to inspect the JS scripts included in the current page. They could reveal possibly valuable information, such as hidden paths or resources, or even critical pieces of functionality, which, if understood, could lead to successful exploits.
+* **Console**: The console prints errors which occurred during page rendering or during any action performed on the page, such as, but not limited to, error loading an image not found, error while performing an asynchronous request to fetch data, missing included file (such as CSS or Javascript files), errors in Javascript code from the included scripts, debug messages left by the developer, etc. The console also has the ability to run any Javascript code by typing it directly there and interacting with the page.  
 
-* **Network**: The network tab shows detailed information about every file loaded and every request and response made by the page. You can find in-depth info about the [HTTP requests](https://github.com/hexcellents/sss-web/wiki/Session-01:-Web-Basics-&-Browser-Security-Model#http-hypertext-transfer-protocol), such as HTTP parameters, HTTP methods (GET, POST), HTTP status codes (200, 404, 500, etc.), loading time and size of each loaded element (image, script, etc). Furthermore, clicking on one of the requests there, you can see the headers, the preview, the response (as raw content) and others. This is useful for listing all the resources needed by a page, such as if there are any requests to APIs, additional scripts loaded, etc.
+![Console - Developer Tools](https://drive.google.com/uc?export=view&id=1IqHvNPOGRZA-aNJBOfVtcWPNfBBRIDZA)  
 
-* **Application**: This tab lets you see some specific data about the page, such as cookies (which will be covered in depth in the next section), local storage, session storage, cache, etc. This can be useful to see which data is stored on the client-side and it may contain useful values.
+* **Sources**: This tab lets you see any file from the loaded in the front-end, such as images, JS, CSS, etc. in an arborescent way. This could be a good tool to inspect the JS scripts included in the current page. They could reveal possibly valuable information, such as hidden paths or resources, or even critical pieces of functionality, which, if understood, could lead to successful exploits.  
 
-* **Security**: Detailed information about the protocol used (HTTP or HTTPS) and the website certificates. Insecure websites can be vulnerable because HTTP sends data in plain text across the connection, which may be intercepted (e.g. Man in the Middle).
+![Sources - Developer Tools](https://drive.google.com/uc?export=view&id=12SHmcyg1pLL81OCx2wpaUOAztd72np2S)  
+
+* **Network**: The network tab shows detailed information about every file loaded and every request and response made by the page. You can find in-depth info about the [HTTP requests](https://github.com/hexcellents/sss-web/wiki/Session-01:-Web-Basics-&-Browser-Security-Model#http-hypertext-transfer-protocol), such as HTTP parameters, HTTP methods (GET, POST), HTTP status codes (200, 404, 500, etc.), loading time and size of each loaded element (image, script, etc). Furthermore, clicking on one of the requests there, you can see the headers, the preview, the response (as raw content) and others. This is useful for listing all the resources needed by a page, such as if there are any requests to APIs, additional scripts loaded, etc.  
+
+![Network - Developer Tools](https://drive.google.com/uc?export=view&id=147SP81b66kqKII2HApwg10SO8fPvLP6p)  
+
+* **Application**: This tab lets you see some specific data about the page, such as cookies (which will be covered in depth in the next section), local storage, session storage, cache, etc. This can be useful to see which data is stored on the client-side and it may contain useful values.  
+
+![Application - Developer Tools](https://drive.google.com/uc?export=view&id=1zuCfUHzUWAIVZOiZ-lfVdqCWblo-FDGr)  
+
+* **Security**: Detailed information about the protocol used (HTTP or HTTPS) and the website certificates. Insecure websites can be vulnerable because HTTP sends data in plain text across the connection, which may be intercepted (e.g. Man in the Middle).  
+
+![Security - Developer Tools](https://drive.google.com/uc?export=view&id=1tt_DA4OJbeG8bnWN3f-RXNOFxtOnpsFf)  
 
 # Browser Extensions
 
@@ -76,7 +88,7 @@ The basic workflow is:
 6. If the server finds a match, it reads the variables which are now available on the `$_SESSION` PHP superglobal variable.
 7. If the server doesn’t find a match, it will start a new session and repeat the steps 1-6.
   
-![Session lifecycle](https://imgur.com/j3bEjRO)
+![Session lifecycle](https://drive.google.com/uc?export=view&id=1_hWYSjwZJacjlcjLurkMeD7TyS4_Pq3k)
   
 Example of a session in PHP:  
 `<?php`  
@@ -133,6 +145,8 @@ An example of a cross-origin request: the front-end JavaScript code served from 
 For security reasons, browsers restrict cross-origin HTTP requests initiated from scripts. For example, XMLHttpRequest follows the same-origin policy. This means that a web application using those APIs can only request resources from the same origin the application was loaded from unless the response from other origins includes the right CORS headers.  
   
 The CORS mechanism supports secure cross-origin requests and data transfers between browsers and servers. Modern browsers use CORS in APIs such as XMLHttpRequest to mitigate the risks of cross-origin HTTP requests.  
+  
+![CORS](https://drive.google.com/uc?export=view&id=1mFfVe5k5al3Xt10sF0_2-jhmqYStH1FP)  
 
 ***
 
