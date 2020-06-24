@@ -76,7 +76,7 @@ The basic workflow is:
 6. If the server finds a match, it reads the variables which are now available on the `$_SESSION` PHP superglobal variable.
 7. If the server doesn’t find a match, it will start a new session and repeat the steps 1-6.
   
-![Session lifecycle](https://drive.google.com/file/d/1Jt49DLe8wRhKGrKZXaCX59-E-niNoP48/view?usp=sharing)
+![Session lifecycle](https://imgur.com/j3bEjRO)
   
 Example of a session in PHP:  
 `<?php`  
