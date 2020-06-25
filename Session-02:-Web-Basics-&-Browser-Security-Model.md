@@ -146,7 +146,14 @@ An example of a cross-origin request: the front-end JavaScript code served from 
   
 For security reasons, browsers restrict cross-origin HTTP requests initiated from scripts. For example, XMLHttpRequest follows the same-origin policy. This means that a web application using those APIs can only request resources from the same origin the application was loaded from unless the response from other origins includes the right CORS headers.  
   
-The CORS mechanism supports secure cross-origin requests and data transfers between browsers and servers. Modern browsers use CORS in APIs such as XMLHttpRequest to mitigate the risks of cross-origin HTTP requests.  
+The CORS mechanism supports secure cross-origin requests and data transfers between browsers and servers. Modern browsers use CORS in APIs such as XMLHttpRequest to mitigate the risks of cross-origin HTTP requests. The CORS header is added by the server to the response.  
+  
+**CORS Header Syntax:**  
+`Access-Control-Allow-Origin: *`  
+`Access-Control-Allow-Origin: <origin>`  
+`Access-Control-Allow-Origin: null`  
+`Access-Control-Allow-Origin: https://developer.mozilla.org`  
+  
   
 ![CORS](https://github.com/hexcellents/sss-web/blob/master/02-web-basics/support/CORS.jpg)  
 
