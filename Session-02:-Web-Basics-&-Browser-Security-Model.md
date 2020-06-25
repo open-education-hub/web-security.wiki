@@ -156,7 +156,7 @@ The next two sections are very important from an application standpoint as well 
 
 Two concepts that usually get confused by people are authentication and authorization. Both terms are often used in conjunction with each other when it comes to security and gaining access to the system. They are essential in almost every modern web application, as most of these apps need a way to uniquely identify their users using an account. These accounts can contain both personal information, available only to the logged in user, and public information, available to anybody. Or they can have access to some functionality, such as the possibility to delete other users, to add blog posts, etc.  
   
-Fundamentally, authorization refers to **who you are** while authorization refers to **what you can do**.  
+Fundamentally, authentication refers to **who you are** while authorization refers to **what you can do**.  
   
 **Authentication** is the process of verifying the identity of a person or device. A common example is entering a username and password when you log in to a website. Entering the correct login information lets the website know 1) who you are and 2) that it is actually you accessing the website.  
   
