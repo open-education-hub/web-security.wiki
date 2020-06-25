@@ -223,6 +223,12 @@ Lastly, it’s very important to understand the difference between authenticatio
 
 # Exercises
 
+1. Nobody loves me
+2. Chef hacky mchack
+3. Chocolate
+4. Do you need glasses?
+5. Santa
+6. How's the weather
 
 
 
