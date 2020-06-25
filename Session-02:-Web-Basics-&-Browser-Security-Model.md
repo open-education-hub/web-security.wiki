@@ -48,6 +48,8 @@ Some browser extensions can make your life easier when interacting with the webs
 As we stated in the previous session, HTTP is a stateless protocol used to communicate over the internet. This means that there is no way the current requests knows anything about the previous ones, if there were any. To overcome this issue, there is a simple mechanism called HTTP cookie.  
   
 An HTTP cookie (also called web cookie, Internet cookie, browser cookie, or simply cookie) is a small piece of data sent from a website and stored on the user's computer by the user's web browser while the user is browsing. Cookies were designed to be a reliable mechanism for websites to remember stateful information (such as items added in the shopping cart in an online store) or to record the user's browsing activity (including clicking particular buttons, logging in, or recording which pages were visited in the past). They can also be used to remember pieces of information that the user previously entered into form fields, such as names, addresses, passwords, and credit-card numbers.  
+  
+![Cookies](https://github.com/hexcellents/sss-web/blob/master/02-web-basics/support/cookies.png)
 
 ## What is a cookie?
 A cookie is a _key=value_ pair stored in a text file on the user’s computer. This file can be found, for example, at the following path on a Windows 10 using Chrome:  
