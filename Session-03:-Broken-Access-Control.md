@@ -71,8 +71,8 @@ Moreover, to make the attacker’s job harder or prevent it altogether, you can 
   
 ## Exercises
   
-1. Mind Your Own Business ([https://sss-ctf.security.cs.pub.ro/challenges?category=web-sessions])  
-2. PortSwigger Exercises ([https://portswigger.net/web-security/access-control/lab-insecure-direct-object-references])  
+1. Mind Your Own Business ([https://sss-ctf.security.cs.pub.ro/challenges?category=web-sessions](Mellivora))  
+2. PortSwigger Exercises ([https://portswigger.net/web-security/access-control/lab-insecure-direct-object-references](PortSwigger))  
   
 # Google Hacking - Google Dorking
 
