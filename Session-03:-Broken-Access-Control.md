@@ -45,7 +45,7 @@ Below is an example of some simple Java code to validate the canonical path of a
 ## Exercises
   
 1. Let's Traverse the Universe ([https://sss-ctf.security.cs.pub.ro/challenges?category=web-sessions](https://sss-ctf.security.cs.pub.ro/challenges?category=web-sessions))  
-2. PortSwigger Exercise ([https://portswigger.net/web-security/file-path-traversal/lab-simple](https://portswigger.net/web-security/file-path-traversal/lab-simple))
+2. PortSwigger Exercise ([ https://portswigger.net/web-security/file-path-traversal/lab-simple](https://portswigger.net/web-security/file-path-traversal/lab-simple))
 
 # Insecure Direct Object References
 
