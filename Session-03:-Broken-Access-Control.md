@@ -44,8 +44,8 @@ Below is an example of some simple Java code to validate the canonical path of a
   
 ## Exercises
   
-1. Let's Traverse the Universe ([https://sss-ctf.security.cs.pub.ro/challenges?category=web-sessions](https://sss-ctf.security.cs.pub.ro/challenges?category=web-sessions)(Mellivora))  
-2. PortSwigger Exercise ([https://portswigger.net/web-security/file-path-traversal/lab-simple](https://portswigger.net/web-security/file-path-traversal/lab-simple)(PortSwigger))
+1. Let's Traverse the Universe ([https://sss-ctf.security.cs.pub.ro/challenges?category=web-sessions](https://sss-ctf.security.cs.pub.ro/challenges?category=web-sessions))  
+2. PortSwigger Exercise ([https://portswigger.net/web-security/file-path-traversal/lab-simple](https://portswigger.net/web-security/file-path-traversal/lab-simple))
 
 # Insecure Direct Object References
 
@@ -71,8 +71,8 @@ Moreover, to make the attacker’s job harder or prevent it altogether, you can 
   
 ## Exercises
   
-1. Mind Your Own Business ([https://sss-ctf.security.cs.pub.ro/challenges?category=web-sessions](Mellivora))  
-2. PortSwigger Exercises ([https://portswigger.net/web-security/access-control/lab-insecure-direct-object-references](PortSwigger))  
+1. Mind Your Own Business ([https://sss-ctf.security.cs.pub.ro/challenges?category=web-sessions](https://sss-ctf.security.cs.pub.ro/challenges?category=web-sessions))  
+2. PortSwigger Exercises ([https://portswigger.net/web-security/access-control/lab-insecure-direct-object-references](https://portswigger.net/web-security/access-control/lab-insecure-direct-object-references))  
   
 # Google Hacking - Google Dorking
 
