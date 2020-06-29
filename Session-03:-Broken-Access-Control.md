@@ -313,7 +313,7 @@ If it is considered unavoidable to incorporate user-supplied data into operating
 
 ## Exercises  
   
-1. PortSwigger Exercise ([https://portswigger.net/web-security/os-command-injection/lab-blind-time-delays](PortSwigger))  
+1. PortSwigger Exercise ([https://portswigger.net/web-security/os-command-injection/lab-blind-time-delays](https://portswigger.net/web-security/os-command-injection/lab-blind-time-delays))  
 
 # Resources
 
