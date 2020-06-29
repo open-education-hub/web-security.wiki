@@ -24,6 +24,8 @@ An example of accessing system files:
   
 `http://example.com/view.php?file=../../../../etc/passwd`  
   
+![Path Traversal](https://github.com/hexcellents/sss-web/blob/master/03-broken-access-control/support/path_traversal.png)  
+
 ## Path Traversal Prevention
 
 The application should not allow directory traversal or the accessing of arbitrary files. If the files to be accessed are known, the application should implement a mapping between the file and application-specific identifier. This identifier can be hard coded in the application to prevent any malicious attempts to modify it.  
@@ -57,6 +59,8 @@ Now, by changing the invoice number the user might be able to access other invoi
   
 When performing penetration tests, the application parameters should certainly be investigated by iterating through possible values and observing the responses.  
   
+![Insecure Direct Object References](https://github.com/hexcellents/sss-web/blob/master/03-broken-access-control/support/insecure_direct_object_references.png)  
+
 ## Insecure Direct Object References Prevention
 
 First, you should control all normal, ajax and API requests when creating an app. For example, can a read-only user write anything in the app? Or can a non-admin user access and create API tokens that should only be created by an admin user? So, in order to test all the possible IDOR vulnerabilities, you should think like a hacker.  
@@ -110,6 +114,8 @@ Finding information using search engines is a skill which can be learned with tr
 Google’s cache feature is very useful. If Google crawls a page or document, you can almost always get a copy of it, even if the original source has since dried up and blown away. The down side of this is that hackers can get a copy of your sensitive data even if you’ve pulled the plug on that pesky Web server.  
   
 Take, for example, the following google query: **cache:phrack.org**  
+
+![Cache](https://github.com/hexcellents/sss-web/blob/master/03-broken-access-control/support/cache.png)
   
 Some folks use the cache link as an anonymizer, thinking the content comes from Google.  
   
