@@ -71,8 +71,9 @@ Moreover, to make the attacker’s job harder or prevent it altogether, you can 
   
 ## Exercises
   
-1. Mind Your Own Business ([https://sss-ctf.security.cs.pub.ro/challenges?category=web-sessions](https://sss-ctf.security.cs.pub.ro/challenges?category=web-sessions))  
-2. PortSwigger Exercises ([https://portswigger.net/web-security/access-control/lab-insecure-direct-object-references](https://portswigger.net/web-security/access-control/lab-insecure-direct-object-references))  
+1. How Far Does This Go? ([https://sss-ctf.security.cs.pub.ro/challenges?category=web-sessions](https://sss-ctf.security.cs.pub.ro/challenges?category=web-sessions))  
+2. Mind Your Own Business ([https://sss-ctf.security.cs.pub.ro/challenges?category=web-sessions](https://sss-ctf.security.cs.pub.ro/challenges?category=web-sessions))  
+3. PortSwigger Exercises ([https://portswigger.net/web-security/access-control/lab-insecure-direct-object-references](https://portswigger.net/web-security/access-control/lab-insecure-direct-object-references))  
   
 # Google Hacking - Google Dorking
 
@@ -204,7 +205,7 @@ Example of searches to access security webcams:
 ## Exercises  
   
 1. Beep Beep Boop ([https://sss-ctf.security.cs.pub.ro/challenges?category=web-sessions](https://sss-ctf.security.cs.pub.ro/challenges?category=web-sessions))
-2. You have 15/20 minutes to find the most interesting thing you can using Google Dorks.  
+2. You have 15 minutes to find the most interesting thing you can using Google Dorks.  
   
 Good starting point: https://www.exploit-db.com/google-hacking-database  
   
@@ -273,7 +274,8 @@ Pay extra attention to quotes and double quotes since omitting them can easily r
   
 ## Exercises  
   
-1. PortSwigger Exercise ([https://portswigger.net/web-security/os-command-injection/lab-simple](https://portswigger.net/web-security/os-command-injection/lab-simple))  
+1. Did Anybody Say Hashing? ([https://sss-ctf.security.cs.pub.ro/challenges?category=web-sessions](https://sss-ctf.security.cs.pub.ro/challenges?category=web-sessions))  
+2. PortSwigger Exercise ([https://portswigger.net/web-security/os-command-injection/lab-simple](https://portswigger.net/web-security/os-command-injection/lab-simple))  
 
 ## Blind OS Command Injection
 
