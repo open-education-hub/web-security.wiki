@@ -203,7 +203,7 @@ Example of searches to access security webcams:
   
 ## Exercises  
   
-1. Beep Beep Boop ([https://sss-ctf.security.cs.pub.ro/challenges?category=web-sessions](Mellivora))
+1. Beep Beep Boop ([https://sss-ctf.security.cs.pub.ro/challenges?category=web-sessions](https://sss-ctf.security.cs.pub.ro/challenges?category=web-sessions))
 2. You have 15/20 minutes to find the most interesting thing you can using Google Dorks.  
   
 Good starting point: https://www.exploit-db.com/google-hacking-database  
@@ -273,7 +273,7 @@ Pay extra attention to quotes and double quotes since omitting them can easily r
   
 ## Exercises  
   
-1. PortSwigger Exercise ([https://portswigger.net/web-security/os-command-injection/lab-simple](PortSwigger))  
+1. PortSwigger Exercise ([https://portswigger.net/web-security/os-command-injection/lab-simple](https://portswigger.net/web-security/os-command-injection/lab-simple))  
 
 ## Blind OS Command Injection
 
