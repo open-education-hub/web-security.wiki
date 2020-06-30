@@ -103,7 +103,7 @@ Finding information using search engines is a skill which can be learned with tr
 
 * **quotes** (“word”): using quotes around the phrases you are searching for will help you find results that are exact match results, rather than the broad results you will get with standard search. e.g. `“security summer school”`
 * *: wildcard used to search pages that contain “anything” before your word, e.g. `how to * a website`, will return “how to…” design/create/hack, etc… “a website”.
-* **|**: this is a logical operator, e.g. `"security" "summer school"` will show all the sites which contain “security” or “summer school” or both words.
+* **|**: this is a logical operator, e.g. `"security" | "summer school"` will show all the sites which contain “security” or “summer school” or both words.
 * **+**: used to concatenate words, useful to detect pages that use more than one specific key, e.g. `security + summer school`
 * **–**: minus operator is used to avoiding showing results that contain certain words, e.g. `cat -dog` will show pages that use “cat” in their text, but not those that have the word “dog”
 * **cache**: this dork returns the most recent cached version of a web page (providing the page is indexed, of course), e.g. `cache:gov.ro`
