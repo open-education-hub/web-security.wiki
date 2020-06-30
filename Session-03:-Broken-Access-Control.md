@@ -307,7 +307,7 @@ Example of searches to access security webcams:
 * `control/userimage.html` - Webcams
 
 ## Hacking Security Cameras Using Shodan  
-**Shodan** is a search engine for Internet-connected devices. Google lets you search for websites, Shodan lets you search for every device connected to the internet.  
+**Shodan** is a search engine for Internet-connected devices. Google lets you search for websites, Shodan lets you search for every device connected to the internet.  https://www.shodan.io/
   
 ## Exercises  
   
