@@ -53,7 +53,6 @@ Below is an example of some simple Java code to validate the canonical path of a
 ## Exercises
   
 1. Let's Traverse the Universe ([https://sss-ctf.security.cs.pub.ro/challenges?category=web-sessions](https://sss-ctf.security.cs.pub.ro/challenges?category=web-sessions))  
-2. PortSwigger Exercise ([ https://portswigger.net/web-security/file-path-traversal/lab-simple](https://portswigger.net/web-security/file-path-traversal/lab-simple))
 
 # Insecure Direct Object References
 
@@ -81,7 +80,6 @@ Moreover, to make the attacker’s job harder or prevent it altogether, you can 
   
 1. How Far Does This Go? ([https://sss-ctf.security.cs.pub.ro/challenges?category=web-sessions](https://sss-ctf.security.cs.pub.ro/challenges?category=web-sessions))  
 2. Mind Your Own Business ([https://sss-ctf.security.cs.pub.ro/challenges?category=web-sessions](https://sss-ctf.security.cs.pub.ro/challenges?category=web-sessions))  
-3. PortSwigger Exercises ([https://portswigger.net/web-security/access-control/lab-insecure-direct-object-references](https://portswigger.net/web-security/access-control/lab-insecure-direct-object-references))  
   
 # Google Hacking - Google Dorking
 
@@ -283,7 +281,6 @@ Pay extra attention to quotes and double quotes since omitting them can easily r
 ## Exercises  
   
 1. Did Anybody Say Hashing? ([https://sss-ctf.security.cs.pub.ro/challenges?category=web-sessions](https://sss-ctf.security.cs.pub.ro/challenges?category=web-sessions))  
-2. PortSwigger Exercise ([https://portswigger.net/web-security/os-command-injection/lab-simple](https://portswigger.net/web-security/os-command-injection/lab-simple))  
 
 ## Blind OS Command Injection
 
@@ -321,9 +318,15 @@ If it is considered unavoidable to incorporate user-supplied data into operating
 * Most web frameworks do provide their own set of APIs that have been thoroughly tested and should be used for input validation and interpretation (e.g. commands, SQL queries etc). There is no need to reinvent the wheel when there are safer alternatives.  
 * The application should use command APIs that launch a specific process via its name and command-line parameters, rather than passing a command string to a shell interpreter that supports command chaining and redirection. For example, the Java API Runtime.exec and the ASP.NET API Process. Start do not support shell metacharacters.  
 
-## Exercises  
+## More Exercises on PortSwigger 
   
-1. PortSwigger Exercise ([https://portswigger.net/web-security/os-command-injection/lab-blind-time-delays](https://portswigger.net/web-security/os-command-injection/lab-blind-time-delays))  
+1. PortSwigger Exercise ([https://portswigger.net/web-security/os-command-injection/lab-simple](https://portswigger.net/web-security/os-command-injection/lab-simple))  
+
+2. PortSwigger Exercise ([https://portswigger.net/web-security/os-command-injection/lab-blind-time-delays](https://portswigger.net/web-security/os-command-injection/lab-blind-time-delays))  
+
+3. PortSwigger Exercise ([ https://portswigger.net/web-security/file-path-traversal/lab-simple](https://portswigger.net/web-security/file-path-traversal/lab-simple))
+
+4. PortSwigger Exercises ([https://portswigger.net/web-security/access-control/lab-insecure-direct-object-references](https://portswigger.net/web-security/access-control/lab-insecure-direct-object-references))  
 
 # Resources
 
