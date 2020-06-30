@@ -1,3 +1,11 @@
+# Burp Suite configuration
+
+https://portswigger.net/support/configuring-your-browser-to-work-with-burp
+
+https://portswigger.net/support/checking-your-browser-proxy-configuration
+
+https://portswigger.net/support/installing-burp-suites-ca-certificate-in-your-browser
+
 # Introduction
 
 Developers (including web developers) make minor mistakes all the time. Improper input sanitization, allowing users to access resources without properly verifying their privileges and letting web crawlers traverse sensitive paths of your website are just 3 such examples. Many developers do not realise the risks and underestimate the difficulty of implementing reliable access controls mechanisms, which in turn makes numerous websites vulnerable to these types of attacks.
