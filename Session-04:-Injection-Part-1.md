@@ -408,9 +408,11 @@ if payload would be: `asd’); DELETE FROM USERS; //`
 
 Now, if someone would want to move firstName from USERS to SOME and would do this:
 
-`$userid = 42; $SQL = “SELECT firstname FROM USERS WHERE (userId={$userid})”; 
+`$userid = 42; `
+`$SQL = “SELECT firstname FROM USERS WHERE (userId={$userid})”; `
 
-$RS = con->fetchAll($SQL); $firstName = $RS[0][“firstName”];`
+`$RS = con->fetchAll($SQL); `
+`$firstName = $RS[0][“firstName”];`
 
 Finally it will be inserted without escaping:
 
