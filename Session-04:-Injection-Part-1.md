@@ -202,7 +202,7 @@ If an error does not occur, and the application's response contains some additio
 
 ### TASK
 
-https://portswigger.net/web-security/sql-injection/union-attacks/lab-determine-number-of-columns
+https://portswigger.net/web-security/sql-injection/union-attacks/lab-find-column-containing-text
 
 ### Using an SQL injection UNION attack to retrieve interesting data
 
