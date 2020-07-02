@@ -396,7 +396,7 @@ https://portswigger.net/web-security/sql-injection/blind/lab-time-delays-info-re
 If you want more you can access [this](https://portswigger.net/web-security/sql-injection/blind) link and go to this section to solve the tasks: _**Exploiting blind SQL injection using out-of-band (OAST) techniques**_
 
 
-### Second Order SQL Ijection
+### Second Order SQL Injection
 
 `CREATE TABLE USERS ( userId serial PRIMARY KEY, firstName TEXT )`
 
