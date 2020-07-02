@@ -395,6 +395,33 @@ https://portswigger.net/web-security/sql-injection/blind/lab-time-delays-info-re
 
 If you want more you can access [this](https://portswigger.net/web-security/sql-injection/blind) link and go to this section to solve the tasks: _**Exploiting blind SQL injection using out-of-band (OAST) techniques**_
 
+
+### Second Order SQL Ijection
+
+`CREATE TABLE USERS ( userId serial PRIMARY KEY, firstName TEXT )`
+
+`$firstname = someEscapeFunction($_POST[“firstName”]);`
+`$SQL = “INSERT INTO USERS (firstname) VALUES (‘{$firstName }’);”;`
+`someConnection->execute($SQL);`
+
+if payload would be: `asd’); DELETE FROM USERS; //`
+
+Now, if someone would want to move firstName from USERS to SOME and would do this:
+
+`$userid = 42; $SQL = “SELECT firstname FROM USERS WHERE (userId={$userid})”; 
+
+$RS = con->fetchAll($SQL); $firstName = $RS[0][“firstName”];`
+
+Finally it will be inserted without escaping:
+
+`$SQL = “INSERT INTO SOME VALUES (‘{$firstName}’);”;`
+
+and the malicious query would be:
+
+`INSERT INTO SOME VALUES (‘ bla’); DELETE FROM USERS; //`
+
+We clearly see that `DELETE FROM USERS;` would be executed.
+
 ### How to prevent **blind** SQL injection attacks?
 
 Although the techniques needed to find and exploit blind SQL injection vulnerabilities are different and more sophisticated than for regular SQL injection, the measures needed to prevent SQL injection are the same regardless of whether the vulnerability is blind or not.
