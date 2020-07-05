@@ -120,10 +120,19 @@ By doing so, the three types above mentioned will look like this:
 3. **Use appropriate response headers.** To prevent XSS in HTTP responses that aren't intended to contain any HTML or JavaScript, you can use the `Content-Type` and `X-Content-Type-Options` headers to ensure that browsers interpret the responses in the way you intend.
 4. **Content Security Policy.** Use Content Security Policy (CSP) to reduce the severity of any XSS vulnerabilities that still occur.
 
+## Other XSS
+### Self XSS
+Self XSS is a social engineering attack used to gain access to victim's web accounts. The victim is tricked into running malicious JavaScript code into their own browser, in web developer console, which can either exfiltrate data or perform actions on behalf of the user.
+This is not a code injection vulnerability as each website is vulnerable to this type of attack. In order to prevent this, websites add warning messages in console. In the image below, there are two examples, from Google Meet and Facebook.
 
+![Self XSS](https://github.com/hexcellents/sss-web/blob/master/05-injection-2/support/self-xss.png)
+
+### Mutated XSS
+Mutated XSS happens when the browser tries to fix and rewrite invaild HTML but fails doing so thus executing attacker's code. Because it depends from browser to browser, is extremely hard to detect or sanitize within the websites application logic. At the end of this page you will find a video explaining a mXSS on Google Search.
 
 ## Further reading
 * https://owasp.org/www-community/attacks/xss/
 * https://portswigger.net/web-security/cross-site-scripting
 * [5 Practical Scenarios for XSS Attacks](https://pentest-tools.com/blog/xss-attacks-practical-scenarios/)
 * [XSS Exploit Payloads](http://www.xss-payloads.com/payloads.html)
+* [Mutated XSS on Google Search](https://www.youtube.com/watch?v=lG7U3fuNw3A)
