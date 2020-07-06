@@ -130,9 +130,44 @@ This is not a code injection vulnerability as each website is vulnerable to this
 ### Mutated XSS
 Mutated XSS happens when the browser tries to fix and rewrite invaild HTML but fails doing so thus executing attacker's code. Because it depends from browser to browser, is extremely hard to detect or sanitize within the websites application logic. At the end of this page you will find a video explaining a mXSS on Google Search.
 
+## Tasks
+### 1. DVWA
+We will use Damn Vulnerable Web Application (DVWA) for this one. You may install it however you want, just to work, but a simple way to do it is by using Docker. Once you [installed](https://docs.docker.com/engine/install/) docker you must run
+```bash
+$ docker run --rm -it -p 8080:80 vulnerables/web-dvwa
+```
+To access the app, go to http://localhost:8080/setup.php and click on `Create/Reset Database`. Login with username `admin` and password `password`.
+
+DVWA has multipe vulnerable components, but today we will use the XSS related ones. The app has 4 levels of security that can be changed from 'DVWA Security' section.
+All the DVWA tasks allow you to view the PHP source of the page to get additional info about the back-end script. However, in a real-world scenario you won't have that kind of access, so please use this functionality only after you have finished the task.
+
+The goal of this tasks is to rise an `alert(1)` from JavaScript like this:
+![DVWA Alert 1](https://github.com/hexcellents/sss-web/blob/master/05-injection-2/support/dvwa-alert-1.png)
+
+With the security level set on **low** you will have to go through each XSS type. Raise the alert, then change the security level to **medium** and then **high**. After you are done with this, change on **impossible** and click on `View Source`. Why an exploit is not possible in this case? Check the PHP documentation to understand why.
+
+Go thgough each on in the following order: Reflected, Stored, DOM
+
+### 2. XSS Challanges
+You have 6 levels to finish here: https://xss-game.appspot.com/
+
+### 3. Even more XSS Challanges
+https://alf.nu/alert1
+
+### 4. If you get here
+http://prompt.ml/0
+
+https://xss-quiz.int21h.jp/
+
+http://sudo.co.il/xss/
+
+Those should be enough to suck the soul out of you.
+
 ## Further reading
 * https://owasp.org/www-community/attacks/xss/
 * https://portswigger.net/web-security/cross-site-scripting
 * [5 Practical Scenarios for XSS Attacks](https://pentest-tools.com/blog/xss-attacks-practical-scenarios/)
 * [XSS Exploit Payloads](http://www.xss-payloads.com/payloads.html)
+* [XSS Cheat Sheet 1](https://portswigger.net/web-security/cross-site-scripting/cheat-sheet)
+* [XSS Cheat Sheet 2](https://owasp.org/www-community/xss-filter-evasion-cheatsheet)
 * [Mutated XSS on Google Search](https://www.youtube.com/watch?v=lG7U3fuNw3A)
