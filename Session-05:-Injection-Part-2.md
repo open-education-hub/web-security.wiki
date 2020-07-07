@@ -171,3 +171,79 @@ Those should be enough to suck the soul out of you.
 * [XSS Cheat Sheet 1](https://portswigger.net/web-security/cross-site-scripting/cheat-sheet)
 * [XSS Cheat Sheet 2](https://owasp.org/www-community/xss-filter-evasion-cheatsheet)
 * [Mutated XSS on Google Search](https://www.youtube.com/watch?v=lG7U3fuNw3A)
+
+---
+
+# Cross-Site Request Forgery (CSRF)
+
+## Intro
+Cross-site request forgery is a vulnerability in web applications that allows an attacker to trick users into performing actions that they did not intend.
+
+## Impact
+Once again, the impact of the vulnerability is linked with the functionality that the web application provides, but it can range from posting a comment on behalf of the user with an outdated 2008 meme to making payments to attacker's wallet to full account takeover.
+
+## How does it work?
+For a CSRF attack to be possible, three key conditions must be in place:
+* **A relevant action.** There is an action within the application that the attacker has a reason to induce. This might be a privileged action (such as modifying permissions for other users) or any action on user-specific data (such as changing the user's own password).
+* **Cookie-based session handling.** Performing the action involves issuing one or more HTTP requests, and the application relies solely on session cookies to identify the user who has made the requests. There is no other mechanism in place for tracking sessions or validating user requests.
+* **No unpredictable request parameters.** The requests that perform the action do not contain any parameters whose values the attacker cannot determine or guess. For example, when causing a user to change their password, the function is not vulnerable if an attacker needs to know the value of the existing password.
+
+For example, suppose an application contains a function that lets the user change the email address on their account. When a user performs this action, they make an HTTP request like the following:
+```
+POST /email/change HTTP/1.1
+Host: vulnerable-website.com
+Content-Type: application/x-www-form-urlencoded
+Content-Length: 30
+Cookie: session=yvthwsztyeQkAPzeQ5gHgTvlyxHfsAfE
+
+email=wiener@normal-user.com
+```
+
+This meets the conditions required for CSRF:
+
+* The action of changing the email address on a user's account is of interest to an attacker. Following this action, the attacker will typically be able to trigger a password reset and take full control of the user's account.
+* The application uses a session cookie to identify which user issued the request. There are no other tokens or mechanisms in place to track user sessions.
+* The attacker can easily determine the values of the request parameters that are needed to perform the action.
+
+With these conditions in place, the attacker can construct a web page containing the following HTML:
+```html
+<html>
+  <body>
+    <form action="https://vulnerable-website.com/email/change" method="POST">
+      <input type="hidden" name="email" value="pwned@evil-user.net" />
+    </form>
+    <script>
+      document.forms[0].submit();
+    </script>
+  </body>
+</html>
+```
+
+## Prevention
+* Use SameSite cookie attribute (similar to HTTPOnly and Secure)
+* Add a CSRF token for each request that changes the state of the application (e.g. changing password, sending messages) and validate it on backend
+* Use user interaction based CSRF defense for sensitive actions such as changing credentials: re-authentication, one-time token, captcha
+* Use Cross-origin resource sharing (CORS) headers to prevent CSRF from your website
+* in-depth list [here](https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html)
+
+If you find an action/request to have a CSRF token don't give up to that so easily, there are a number of ways that improper validation of the token will still result in a CSRF vulnerability:
+* Validation of CSRF token depends on request method
+* Validation of CSRF token depends on token being present
+* CSRF token is not tied to the user session
+* CSRF token is tied to a non-session cookie
+* CSRF token is simply duplicated in a cookie
+
+## Note
+You can combine XSS with CSRF :). If you have two websites that share a part of their user base, you can use a XSS vulnerability in one to abuse a CSRF vulnerability in the other one. For example if a company provides two related services (e.g. email and calendar) you can assume that there is a high probability that a user might have accounts on both of the services, making a Stored XSS in one app a great way to exploit a CSRF in the other one.
+
+## Tasks
+### 1. DVWA
+Using the same setup as for XSS tasks, go to the CSRF page of DVWA and craft URLs that will change the password for the user accessing it for each security level: **low**, **medium**, **hard**. Why a CSRF is not possible for **impossible**?
+
+### 2. PortSwigger Academy
+You have 8 tasks here: https://portswigger.net/web-security/all-labs#cross-site-request-forgery-csrf
+
+## Further reading
+* https://portswigger.net/web-security/csrf
+* https://owasp.org/www-community/attacks/csrf
+* [CSRF Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html)
