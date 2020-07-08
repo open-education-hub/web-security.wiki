@@ -38,10 +38,17 @@ Next, some of the core functionalities of these tools will be detailed (some nam
 
 # Browser Extensions
 
-Some browser extensions can make your life easier when interacting with the websites. One such example would be:
+Some browser extensions can make your life easier when interacting with the websites. Some examples would be:
 * **EditThisCookie**: Lets you quickly add, edit or delete a cookie. It could be useful to open a context-menu with one click and edit a cookie on the fly while navigating, without the need to open the developer tools console.
     * Google Chrome link: https://chrome.google.com/webstore/detail/editthiscookie/fngmhnnpilhplaeedifhccceomclgfbg
-    * Mozilla Firefox link: https://addons.mozilla.org/en-US/firefox/addon/etc2/
+    * Mozilla Firefox link: https://addons.mozilla.org/en-US/firefox/addon/etc2/  
+
+* **ModHeader**: Lets you to add, modify and remove request headers and response headers. You can use this extension to set **X-Forwarded-For**, **Authorization**, **Access-Control-Allow-Origin** and other headers and remember your settings across your account.
+    * Google Chrome link: https://chrome.google.com/webstore/detail/modheader/idgpnmonknjnojddfkpgkljpfnnfcklj
+    * Mozilla Firefox link: https://addons.mozilla.org/en-US/firefox/addon/modheader-firefox/  
+
+* **Hasher**: An extension to quickly generate most common **hashes** (_MD5_, _SHA-1_, _SHA-224_, _SHA-256_, _SHA-384_, _SHA-512_, etc), **ciphers** (_AES-256_, _DES_, _Triple-DES_, _RC4_, etc), **ROT13**, **HMAC**, **CRC** (_CRC-8_, _CRC 16_), for a given input. You can also convert timestamps to human readable formats, convert numbers from different bases (hex, binary, dec), encode or decode strings and convert between _ASCII_, _HEX_, _UTF-8_, etc.
+    * Google Chrome link: https://chrome.google.com/webstore/detail/hasher/kignjplbjlocolcfldfhbonmbblpfbjb
 
 # Stateful HTTP: Cookies
 
