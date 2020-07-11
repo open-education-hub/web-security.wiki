@@ -154,16 +154,43 @@ The attacker can take advantage of this transformation to preform an SQL Injecti
 
 `https://example.com/articles?sort=title->"%27))%23injectedSQL`
 
-Since Laravel supports queries in JSON fields, it will guess that you want to query json `"title->"` so it replaces `->` with JSON MySQL functions. The attacker closes the functions brackets `))` and add his injected SQL.
+Since Laravel supports queries in JSON fields, it will guess that you want to query json `title->` so it replaces `->` with JSON MySQL functions. The attacker closes the functions brackets `))` and add his injected SQL.
 
 The final command:
 
 `select * from articles order by json_unquote(json_extract(title, '$.""'))#`**`injectedSQL`**`"')) asc`
 
+**Vulnerable versions:**
+
+Laravel 5.6/5.7/5.8 with Laravel-query-builder < v1.17.1
+Laravel 5.5 with Laravel-query-builder < v1.16.1
 
 ## Drupal
 
 Drupal is a free and open-source web content management framework written in PHP. Drupal provides a back-end framework for at least 2.3% of all websites worldwide – ranging from personal blogs to corporate, political, and government sites. According to builtwith.com, 473 of the Quantcast top 10,000 websites use Drupal, and that number jumps up to 4,341 when you look at the top 100,000.
+
+Drupal introduced a Form API in Drupal 6 which allowed alteration of the form data during the form rendering process. In 2018, Drupal released a patch adding just a single class, _RequestSanitizer_, with a _stripDangerousValues_ method that unsets all the items in an input array for keys that start with a hash sign. This method sanitizes input data in $_GET, $_POST & $_COOKIES during the very early stages of Drupal’s bootstrap (immediately after loading the site configurations). It can be assumed that the reason why the patch was released is to make an existing vulnerability harder to find.
+
+The vulnerability was found in the forms. The user registration form which requires no authentication and can be accessed anonymously contains multiple input fields and can be exploited.
+
+![Form Fields](https://github.com/hexcellents/sss-web/blob/master/07-framework-api-vulnerabilities/support/drupal1.png)
+
+It was highly probable that injecting a renderable array would exploit the vulnerability, the question was where?
+
+As it turns out, the “Email Address” field doesn’t sanitize the type of input it receives which allowed hackers to inject the renderable array to the form array structure. Renderable arrays contain metadata that is used in the rendering process.
+
+![Injected Array](https://github.com/hexcellents/sss-web/blob/master/07-framework-api-vulnerabilities/support/drupal2.png)
+
+Since Drupal treats the injected array as a value and not as an element, attackers need to trick Drupal into rendering it. Drupal renders an array on page load event or via Drupal AJAX API.
+
+The "Picture" field of the user registration form uses Drupal’s AJAX API to upload a picture and replace it with a thumbnail of the uploaded image.
+
+What's more important about this attack is that a Russian Security Researcher posted a POC on Github and soon after numerous people started using it to install cryptocurrency miners and malware backdoors.
+
+**Vulnerable versions:**
+
+Drupal < 8.3.9 / < 8.4.6 / < 8.5.1 ~ user/register URL, attacking account/mail & #post_render parameter, using PHP's passthru function
+Drupal < 7.58 ~ user/password URL, attacking triggering_element_name form & #post_render parameter, using PHP's passthru function
 
 # Resources
 
@@ -174,3 +201,5 @@ Drupal is a free and open-source web content management framework written in PHP
 * https://www.checkmarx.com/blog/breaking-down-owasp-api-security-top10-part1
 * https://securityboulevard.com/2020/01/breaking-down-the-owasp-api-security-top-10-part-2/
 * https://shieldfy.io/blog/serious-sql-injection-vulnerability-in-laravel-query-builder/
+* https://research.checkpoint.com/2018/uncovering-drupalgeddon-2/
+* https://www.secpod.com/blog/drupalgeddon-2/
