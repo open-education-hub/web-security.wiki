@@ -124,7 +124,40 @@ The most widely used web Frameworks provide lots of security mechanisms by defau
 
 The rest of the section contains examples of vulnerabilities found in various framework versions.
 
-## Django
+## Laravel
+
+Laravel is the most Preferred PHP Framework for Web Development.
+
+In 2019 a vulnerability was found for the popular Laravel-query-builder package. Due to the way Laravel builder parses the string to query, the hacker can leverage this to attack the application with an SQL Injection attack.
+
+The package is parsing the URLs to add some filters to the queries.
+
+For example, if you want to sort the articles by title:
+
+`https://example.com/articles?sort=title`
+
+You may use the following code to automatically sort by the package:
+
+`use Spatie\QueryBuilder\QueryBuilder; `
+`$articles = QueryBuilder::for(Article::class)->get();`
+
+This will be translated into:
+
+`Article::orderBy('title')->get();`
+
+And the underlined SQL query will be:
+
+`select * from 'articles' order by 'title' asc`
+
+The attacker can take advantage of this transformation to preform an SQL Injection attack, by changing the URL to:
+
+`https://example.com/articles?sort=title->"%27))%23injectedSQL`
+
+Since Laravel supports queries in JSON fields, it will guess that you want to query json `"title->"` so it replaces `->` with JSON MySQL functions. The attacker closes the functions brackets `))` and add his injected SQL.
+
+The final command:
+
+`select * from articles order by json_unquote(json_extract(title, '$.""'))`**`#injectedSQL`**`"')) asc`
 
 
 ## Drupal
@@ -133,8 +166,10 @@ Drupal is a free and open-source web content management framework written in PHP
 
 # Resources
 
+* Metropolia University of Applied Sciences
 * https://blog.papertrailapp.com/common-api-vulnerabilities-and-how-to-secure-them/
 * https://techterms.com/definition/framework
 * https://owasp.org/www-project-api-security/
 * https://www.checkmarx.com/blog/breaking-down-owasp-api-security-top10-part1
 * https://securityboulevard.com/2020/01/breaking-down-the-owasp-api-security-top-10-part-2/
+* https://shieldfy.io/blog/serious-sql-injection-vulnerability-in-laravel-query-builder/
