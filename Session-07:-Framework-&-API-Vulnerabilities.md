@@ -185,7 +185,7 @@ Since Drupal treats the injected array as a value and not as an element, attacke
 
 The "Picture" field of the user registration form uses Drupal’s AJAX API to upload a picture and replace it with a thumbnail of the uploaded image.
 
-What's more important about this attack is that a Russian Security Researcher posted a POC on Github and soon after numerous people started using it to install cryptocurrency miners and malware backdoors.
+What's more important about this attack is that a Russian Security Researcher posted a [POC](https://github.com/a2u/CVE-2018-7600/blob/master/exploit.py) on Github and soon after numerous people started using it to install cryptocurrency miners and malware backdoors.
 
 **Vulnerable versions:**
 
