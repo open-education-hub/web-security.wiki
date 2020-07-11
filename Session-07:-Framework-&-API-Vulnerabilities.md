@@ -84,7 +84,7 @@ Injection flaws, such as SQL, NoSQL, Command Injection, etc., occur when untrust
 
 Suppose an attacker starts inspecting the network traffic of their web browser and identifies the following API request designed to help a user recover their password. The attacker identifies the request responsible to start the recovery-password process as follows:
 
-`POST /api/accounts/recovery {“username”: “john@somehost.com”}`
+`POST /api/accounts/recovery {“email”: “john@somehost.com”}`
 
 Then the attacker replays the request with a different payload:
 
