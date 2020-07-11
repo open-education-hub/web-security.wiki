@@ -108,6 +108,29 @@ Without logging and monitoring, or with insufficient logging and monitoring, it 
 
 Imagine that a video-sharing platform was hit by a "large-scale" credential stuffing attack. Despite failed logins being logged, no alerts were triggered during the timespan of the attack, and it proceeded without being noticed. As a reaction to user complaints about a possible breach, API logs were analyzed and the attack was detected, way after the fact. The company had to make a public announcement asking users to reset their passwords, and report the incident to their regulatory authorities.
 
+# Framework Vulnerabilities
+
+Web application framework is a collection of pieces of software designed to ease the development of web applications. Web application frameworks provide common solutions for wide variety of tasks such as database access, input filtering for security purposes, authentication, session handling and templates for website development.
+
+There are several different types of web application frameworks:
+* General purpose website frameworks (Ruby On Rails)
+* Discussion forums, wikis and weblogs (WikiBase/WikiWikiWeb)
+* Organizational portals (JBoss Portal)
+* Content Management Systems (CMS) (Joomla, Drupal, Wordpress)
+
+When performing a security audition (or hacking) of a website it necessary to identify the implementation technologies of the target. This identification can be done manually or more commonly using automated tools, such as [BuiltWith](https://builtwith.com/) and [Wappalyzer](https://www.wappalyzer.com/). Once the web application framework is detected further penetration steps depend on the framework. Quite a few websites are done with CMSs and contain no application-specific custom code. For these applications, identifying the CMSs modules used and their version is necessary. This information can be used further to search for vulnerabilities or perform a manual code inspection of the modules used. Finding a security flaw usually means that the website has not been properly updated. If a manual inspection of CMS modules reveals vulnerabilities, it is very likely that these modules are used in other websites, which makes them vulnerable as well.
+
+The most widely used web Frameworks provide lots of security mechanisms by default - for example,  Django provides protection for SQL injection, XSS injection, clickjacking and many more. However, from time to time vulnerabilities are found and attackers have numerous possible targets, since some of these frameworks are extremely popular.
+
+The rest of the section contains examples of vulnerabilities found in various framework versions.
+
+## Django
+
+
+## Drupal
+
+Drupal is a free and open-source web content management framework written in PHP. Drupal provides a back-end framework for at least 2.3% of all websites worldwide – ranging from personal blogs to corporate, political, and government sites. According to builtwith.com, 473 of the Quantcast top 10,000 websites use Drupal, and that number jumps up to 4,341 when you look at the top 100,000.
+
 # Resources
 
 * https://blog.papertrailapp.com/common-api-vulnerabilities-and-how-to-secure-them/
