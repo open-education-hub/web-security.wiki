@@ -126,7 +126,7 @@ The rest of the section contains examples of vulnerabilities found in various fr
 
 ## Laravel
 
-Laravel is the most Preferred PHP Framework for Web Development.
+Laravel is one of the most preferred PHP Framework for Web Development.
 
 In 2019 a vulnerability was found for the popular Laravel-query-builder package. Due to the way Laravel builder parses the string to query, the hacker can leverage this to attack the application with an SQL Injection attack.
 
@@ -138,7 +138,8 @@ For example, if you want to sort the articles by title:
 
 You may use the following code to automatically sort by the package:
 
-`use Spatie\QueryBuilder\QueryBuilder; `
+`use Spatie\QueryBuilder\QueryBuilder;` 
+ 
 `$articles = QueryBuilder::for(Article::class)->get();`
 
 This will be translated into:
@@ -157,7 +158,7 @@ Since Laravel supports queries in JSON fields, it will guess that you want to qu
 
 The final command:
 
-`select * from articles order by json_unquote(json_extract(title, '$.""'))`**`#injectedSQL`**`"')) asc`
+`select * from articles order by json_unquote(json_extract(title, '$.""'))#`**`injectedSQL`**`"')) asc`
 
 
 ## Drupal
