@@ -154,7 +154,7 @@ The attacker can take advantage of this transformation to preform an SQL Injecti
 
 `https://example.com/articles?sort=title->"%27))injectedSQL`
 
-Since Laravel supports queries in JSON fields, it will guess that you want to query json `title->` so it replaces `->` with JSON MySQL functions. The attacker closes the functions brackets `))` and add his injected SQL.
+Since Laravel supports queries in JSON fields, it will guess that you want to query json `title->` so it replaces `->` with JSON MySQL functions. The attacker closes the functions brackets `))` and adds his injected SQL.
 
 The final command:
 
