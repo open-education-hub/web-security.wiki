@@ -158,7 +158,7 @@ Since Laravel supports queries in JSON fields, it will guess that you want to qu
 
 The final command:
 
-`select * from articles order by json_unquote(json_extract(title, '$.""'))#`**`injectedSQL`**`"')) asc`
+`select * from articles order by json_unquote(json_extract(title, '$.""'))`**`injectedSQL`**`"')) asc`
 
 **Vulnerable versions:**
 
