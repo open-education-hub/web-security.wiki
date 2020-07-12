@@ -225,3 +225,4 @@ He continued to explore the source code of WordPress and discovered that there i
 * https://research.checkpoint.com/2018/uncovering-drupalgeddon-2/
 * https://www.secpod.com/blog/drupalgeddon-2/
 * https://blog.threatpress.com/wordpress-vulnerability-dos/
+* https://freek.dev/1317-an-important-security-release-for-laravel-query-builder
