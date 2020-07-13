@@ -215,7 +215,6 @@ This feature allowed the browser to receive multiple files with a single request
 
 He continued to explore the source code of WordPress and discovered that there is a variable that contains a defined list of scripts that can be loaded. If one of the names in the load[] array matches one of these script names, the server will perform an I/O read action to load it. The list of scripts that are available is defined in a file called script-loader.php. It includes 181 different scripts. The server took ~2.2 seconds to gather the files, merge them into one file, and send them to the browser. After performing 500 requests, the server was overloaded and became unable to respond to subsequent requests. He posted a [video](https://www.youtube.com/watch?v=nNDsGTalXS0&feature=youtu.be) showing how quickly it could be used to take down a WordPress website.
 
-
 # Resources
 
 * Metropolia University of Applied Sciences
