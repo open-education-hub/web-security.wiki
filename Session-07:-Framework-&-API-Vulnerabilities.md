@@ -1,13 +1,16 @@
 # Introduction
-Application programming interfaces (APIs) and frameworks have become a critical part of almost every business. APIs are responsible for transferring information between systems within a company or to external companies. For example, when you log in to a website like Google or Facebook, an API processes your login credentials to verify they are correct. A framework, or software framework, is a platform for developing software applications. It provides a foundation on which software developers can build programs for a specific platform. For example, a framework may include predefined classes and functions that can be used to process input, manage hardware devices, and interact with system software.
+
+Application programming interfaces (APIs) and frameworks have become a critical part of almost every business. APIs are responsible for transferring information between systems within a company or to external companies. API may be a system API or a library API. Here we talk about web APIs, i.e. APIs provided by web applications. APIs are means through which a client accesses remote services. For example, when you log in to a website like Google or Facebook, an API processes your login credentials to verify they are correct. A framework, or software framework, is a platform for developing software applications. It provides a foundation on which software developers can build programs for a specific platform. For example, a framework may include predefined classes and functions that can be used to process input, manage hardware devices, and interact with system software.
 
 However, given the sensitive data being transferred through APIs, it’s critical to secure them. Moreover, from time to time people find vulnerabilities for versions of widely used frameworks, which puts numerous web apps at risk. Therefore, it's best to be up to date and apply security patches as soon as a new vulnerability arises.
 
 # API Vulnerabilities
-By nature, APIs expose application logic and sensitive data such as Personally Identifiable Information (PII) and because of this have increasingly become a target for attackers. Without secure APIs, rapid innovation would be impossible.
+
+By nature, APIs expose application logic and sensitive data such as Personally Identifiable Information (PII) and because of this have increasingly become a target for attackers. PII is any data that could potentially be used to identify a particular person. Examples include a full name, Social Security number, driver's license number, bank account number, passport number, and email address.
 
 ## Broken Object Level Authorization
 
+An object refers to a data source that is associated with an authenticated entity. Object-level authorization is all about controlling access based on the scope of permissible user data and object access. A simple physical world example is a hotel room key which is coded to only open the room you paid for, as opposed to a master key used by a maid that opens all the rooms on the floor.  
 Attackers can exploit API endpoints that are vulnerable to broken object level authorization by manipulating the ID of an object that is sent within the client request. What this means is that the client can request information from an API endpoint that they are not supposed to have access to. This attack normally leads to unauthorized information disclosure, modification, or destruction of data.
 
 **Example Attack Scenario:**
@@ -50,23 +53,23 @@ Now, say that an attacker duplicated the request and manipulated the HTTP method
 
 ## Mass Assignment
 
-Modern frameworks encourage developers to use functions that automatically bind input from the client into code variables and internal objects. What this means is that users should have the ability to update their user name, contact details, etc. (within their profiles for example), but they should not be able to change their user-level permissions, adjust account balances, and other administrative-like functions. An API endpoint is considered vulnerable if it automatically converts the client input into internal object properties, without considering the sensitivity and the exposure level of these properties. This could allow an attacker to update things that they should not have access to.
+Modern frameworks encourage developers to use functions that automatically bind input from the client into code variables and internal objects. What this means is that users should have the ability to update their username, contact details, etc. (within their profiles for example), but they should not be able to change their user-level permissions, adjust account balances, and other administrative-like functions. An API endpoint is considered vulnerable if it automatically converts the client input into internal object properties, without considering the sensitivity and the exposure level of these properties. This could allow an attacker to update things that they should not have access to.
 
 **Example Attack Scenario:**
 
-To illustrate this further, imagine that a ride sharing application provides the user the option to edit basic information about themselves in their user profile. For example, they can adjust their user name, age, etc. In this case, the API request would look like this: `PUT /api/v1/users/me` with the following legitimate information:
+To illustrate this further, imagine that a ride sharing application provides the user the option to edit basic information about themselves in their user profile. For example, they can adjust their username, age, etc. In this case, the API request would look like this: `PUT /api/v1/users/me` with the following legitimate information:
 
-`{"user_name":"john","age":24}`
+`{"username":"john","age":24}`
 
 However, the attacker determines that the request `GET /api/v1/users/me` includes an additional credit_balance property (field) as shown below.
 
-`{"user_name":"john","age":24,"credit_balance":10}`
+`{"username":"john","age":24,"credit_balance":10}`
 
 The attacker desires to increase their credit balance on their own and replays the first request with the following payload:
 
-`{"user_name":"john","age":24,"credit_balance":99999}`
+`{"username":"john","age":24,"credit_balance":99999}`
 
-Since the endpoint is vulnerable to mass assignment, the attacker can easily adjust their own credit_balance at will, for example changing it from 10 credits to 99999 as shown above.
+Since the endpoint is vulnerable to mass assignment, the attacker can easily adjust their own `credit_balance` at will, for example changing it from 10 credits to 99999 as shown above.
 
 ## Security Misconfiguration
 
@@ -78,7 +81,7 @@ Say for instance that an attacker uses a popular search engine like Shodan to se
 
 ## Injection
 
-Injection flaws, such as SQL, NoSQL, Command Injection, etc., occur when untrusted data is sent to an interpreter as part of a command or query. Injection vulnerabilities cause computing systems to potentially process malicious data that attackers introduce. To put it in its simplest terms, attackers inject code into a vulnerable piece of software and change the way the software is intended to be executed. As a result, injection attacks can be somewhat disastrous, since they normally lead to data theft, data loss, data corruption, denial of service, etc.
+Injection flaws, such as SQL, NoSQL, command injection, etc., occur when untrusted data is sent to an interpreter as part of a command or query. Injection vulnerabilities cause computing systems to potentially process malicious data that attackers introduce. To put it in its simplest terms, attackers inject code into a vulnerable piece of software and change the way the software is intended to be executed. As a result, injection attacks can be somewhat disastrous, since they normally lead to data theft, data loss, data corruption, denial of service, etc.
 
 **Example Attack Scenario:**
 
@@ -94,7 +97,7 @@ By adding the `;WAITFOR DELAY ‘0:0:5’–”` the attacker observes that the 
 
 ## Improper Assets Management
 
-Old API versions are often unpatched and can become an easy way to compromise systems without having to fight state-of-the-art security systems, which might be in place to protect the most recent API versions. Attackers may gain access to sensitive data, or even takeover the server through old, unpatched API versions connected to the same database.
+Old API versions are often unpatched and can become an easy way to compromise systems without having to fight state-of-the-art security systems, which might be in place to protect the most recent API versions. Attackers may gain access to sensitive data, or even take over the server through old, unpatched API versions connected to the same database.
 
 **Example Attack Scenario:**
 
@@ -110,7 +113,7 @@ Imagine that a video-sharing platform was hit by a "large-scale" credential stuf
 
 # Framework Vulnerabilities
 
-Web application framework is a collection of pieces of software designed to ease the development of web applications. Web application frameworks provide common solutions for wide variety of tasks such as database access, input filtering for security purposes, authentication, session handling and templates for website development.
+Web application framework is a collection of pieces of software designed to ease the development of web applications. Web application frameworks provide common solutions for a wide variety of tasks such as database access, input filtering for security purposes, authentication, session handling and templates for website development.
 
 There are several different types of web application frameworks:
 * General purpose website frameworks (Ruby On Rails)
@@ -118,7 +121,7 @@ There are several different types of web application frameworks:
 * Organizational portals (JBoss Portal)
 * Content Management Systems (CMS) (Joomla, Drupal, Wordpress)
 
-When performing a security audition (or hacking) of a website it necessary to identify the implementation technologies of the target. This identification can be done manually or more commonly using automated tools, such as [BuiltWith](https://builtwith.com/) and [Wappalyzer](https://www.wappalyzer.com/). Once the web application framework is detected further penetration steps depend on the framework. Quite a few websites are done with CMSs and contain no application-specific custom code. For these applications, identifying the CMSs modules used and their version is necessary. This information can be used further to search for vulnerabilities or perform a manual code inspection of the modules used. Finding a security flaw usually means that the website has not been properly updated. If a manual inspection of CMS modules reveals vulnerabilities, it is very likely that these modules are used in other websites, which makes them vulnerable as well.
+When performing a security audition (or hacking) of a website it is necessary to identify the implementation technologies of the target. This identification can be done manually or more commonly using automated tools, such as [BuiltWith](https://builtwith.com/) and [Wappalyzer](https://www.wappalyzer.com/). Once the web application framework is detected further penetration steps depend on the framework. Quite a few websites are done with CMSs and contain no application-specific custom code. For these applications, identifying the CMSs modules used and their version is necessary. This information can be used further to search for vulnerabilities or perform a manual code inspection of the modules used. Finding a security flaw usually means that the website has not been properly updated. If a manual inspection of CMS modules reveals vulnerabilities, it is very likely that these modules are used in other websites, which makes them vulnerable as well.
 
 The most widely used web Frameworks provide lots of security mechanisms by default - for example,  Django provides protection for SQL injection, XSS injection, clickjacking and many more. However, from time to time vulnerabilities are found and attackers have numerous possible targets, since some of these frameworks are extremely popular.
 
@@ -126,7 +129,7 @@ The rest of the section contains examples of vulnerabilities found in various fr
 
 ## Laravel
 
-Laravel is one of the most preferred PHP Framework for Web Development.
+Laravel is one of the [most preferred](https://customerthink.com/what-makes-laravel-the-most-preferred-php-framework-for-web-development/) PHP Frameworks for Web Development.
 
 In 2019 a vulnerability was found for the popular Laravel-query-builder package. Due to the way Laravel builder parses the string to query, the hacker can leverage this to attack the application with an SQL Injection attack.
 
@@ -150,7 +153,7 @@ And the underlined SQL query will be:
 
 `select * from 'articles' order by 'title' asc`
 
-The attacker can take advantage of this transformation to preform an SQL Injection attack, by changing the URL to:
+The attacker can take advantage of this transformation to perform an SQL Injection attack, by changing the URL to:
 
 `https://example.com/articles?sort=title->"%27))injectedSQL`
 
@@ -177,11 +180,11 @@ The vulnerability was found in the forms. The user registration form which requi
 
 It was highly probable that injecting a renderable array would exploit the vulnerability, the question was where?
 
-As it turns out, the “Email Address” field doesn’t sanitize the type of input it receives which allowed hackers to inject the renderable array to the form array structure. Renderable arrays contain metadata that is used in the rendering process.
+As it turns out, the “Email Address” field doesn’t sanitize the type of input it receives which allows hackers to inject the renderable array to the form array structure. Renderable arrays contain metadata that is used in the rendering process.
 
 ![Injected Array](https://github.com/hexcellents/sss-web/blob/master/07-framework-api-vulnerabilities/support/drupal2.png)
 
-Since Drupal treats the injected array as a value and not as an element, attackers need to trick Drupal into rendering it. Drupal renders an array on page load event or via Drupal AJAX API.
+Since Drupal treats the injected array as a value and not as an element, attackers need to trick Drupal into rendering it. Drupal renders an array on page load events or via Drupal AJAX API.
 
 The "Picture" field of the user registration form uses Drupal’s AJAX API to upload a picture and replace it with a thumbnail of the uploaded image.
 
