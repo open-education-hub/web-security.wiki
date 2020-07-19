@@ -225,7 +225,7 @@ It has been **deprecated** since **PHP 5.5.0**, and **removed completely** in **
   
 # PHP Object Injection / PHP Insecure Object Deserialization
 
-**PHP Object Injection** is an application level vulnerability that could allow an attacker to perform different kinds of malicious attacks, such as _Code Injection_, _SQL Injection_, _Path Traversal_ and _Application Denial of Service_, depending on the context. 
+**PHP Object Injection** is an application level vulnerability that could allow an attacker to perform different kinds of malicious attacks, such as [Code Injection](https://github.com/hexcellents/sss-web/wiki/Session-03:-Broken-Access-Control#command-injection), [SQL Injection](https://github.com/hexcellents/sss-web/wiki/Session-04:-Injection-Part-1), [Path Traversal](https://github.com/hexcellents/sss-web/wiki/Session-03:-Broken-Access-Control#path-traversal) and Application Denial of Service, depending on the context. 
 The vulnerability occurs when user-supplied input is not properly sanitized before being passed to the `unserialize()` PHP function. Since PHP allows object serialization, attackers could pass ad-hoc serialized strings to a vulnerable `unserialize()` call, resulting in an arbitrary PHP object(s) injection into the application scope.  
   
 In order to go further, we need to know some things about **PHP magic methods**. The "magic" methods are nothing more than a set of special named functions, starting with two underscores, which denote methods that will be triggered in response to particular PHP events. A well known example, which you should be familiar with from other programming languages, is the `__construct()` method, which is a class constructor.  
@@ -317,11 +317,11 @@ Payload: `a:2:{s:8:"username";b:1;s:8:"password";b:1;}`
   
 # Local File Inclusion (LFI) / Remote File Inclusion (RFI)
 
-An attacker can use **Local File Inclusion (LFI)** to trick the web application into exposing or running files on the web server. An **LFI** attack may lead to _information disclosure_, _remote code execution (RCE)_, or even _Cross-site Scripting (XSS)_.  
+An attacker can use **Local File Inclusion (LFI)** to trick the web application into exposing or running files on the web server. An **LFI** attack may lead to **Information Disclosure**, **Remote Code Execution (RCE)**, or even **[Cross-site Scripting (XSS)](https://github.com/hexcellents/sss-web/wiki/Session-05:-Injection-Part-2#cross-site-scripting-xss)**.  
   
 Typically, **LFI** occurs when an application uses the path to a file as input. If the application treats this input as trusted, a local file may be used in the include statement.  
   
-Using **Remote File Inclusion (RFI)**, an attacker can cause the web application to include a remote file. This is possible for web applications that dynamically include external files or scripts. Potential web security consequences of a successful **RFI** attack range from _sensitive information disclosure_ and _Cross-site Scripting (XSS)_ to _remote code execution (RCE)_ and, as a final result, **full system compromise**.  
+Using **Remote File Inclusion (RFI)**, an attacker can cause the web application to include a remote file. This is possible for web applications that dynamically include external files or scripts. Potential web security consequences of a successful **RFI** attack range from **Sensitive Information Disclosure** and **[Cross-site Scripting (XSS)](https://github.com/hexcellents/sss-web/wiki/Session-05:-Injection-Part-2#cross-site-scripting-xss)** to **Remote Code Execution (RCE)** and, as a final result, **full system compromise**.  
   
 **Remote file inclusion** attacks usually occur when an application receives a path to a file as input for a web page and does not properly sanitize it. This allows an external URL to be supplied to the include function.  
 
@@ -333,7 +333,7 @@ The above definitions are very similar, so what is the exact difference between 
 
 **Local File Inclusion** can be divided into subcategories based on the end target of the attack.  
 
-1. **Path Traversal** - which we have studied in a previous session. It uses a local file path and enables the attacker to access the contents of arbitrary files. The outcome of this attack is to read sensitive data and expose confidential information.  
+1. **[Path Traversal](https://github.com/hexcellents/sss-web/wiki/Session-03:-Broken-Access-Control#path-traversal)** - which we have studied in a previous session. It uses a local file path and enables the attacker to access the contents of arbitrary files. The outcome of this attack is to read sensitive data and expose confidential information.  
 
 2. **Remote Code Execution (RCE)** - which is a **very dangerous vulnerability**. It could be present in web applications that offer the possibility of uploading arbitrary files without proper checks. Once a malicious file was uploaded (such as a reverse shell), the attacker can compromise the entire system.  
   
