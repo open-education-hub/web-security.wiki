@@ -430,10 +430,9 @@ While in most cases you don’t need to do anything special to make an object �
   
 Reading a bit further down in the docs we can see that implementing __reduce__ is exactly what we would need to get code execution, when viewed from an attacker’s perspective:  
   
-> The __reduce__() method takes no argument and shall return either a string or preferably a tuple (the returned object is often referred to as the “reduce value”). [...] When a tuple is returned, it must be between two and six items long. Optional items can either be omitted, or None can be provided as their value. The semantics of each item are in order:
-
-> A callable object that will be called to create the initial version of the object.
-> A tuple of arguments for the callable object. An empty tuple must be given if the callable does not accept any argument. [...] 
+> The __reduce__() method takes no argument and shall return either a string or preferably a tuple (the returned object is often referred to as the “reduce value”). [...] When a tuple is returned, it must be between two and six items long. Optional items can either be omitted, or None can be provided as their value. The semantics of each item are in order:  
+> * A callable object that will be called to create the initial version of the object.  
+> * A tuple of arguments for the callable object. An empty tuple must be given if the callable does not accept any argument. [...]  
   
 So by implementing `__reduce__` in a class which instances we are going to pickle, we can give the pickling process a callable plus some arguments to run. While intended for reconstructing objects, we can abuse this for getting our own reverse shell code executed.  
   
