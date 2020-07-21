@@ -477,3 +477,5 @@ https://www.acunetix.com/blog/articles/remote-file-inclusion-rfi/
 https://www.acunetix.com/blog/articles/local-file-inclusion-lfi/  
 https://bitquark.co.uk/blog/2013/07/23/the_unexpected_dangers_of_preg_replace  
 https://www.whitehatsec.com/blog/magic-hashes/  
+https://davidhamann.de/2020/04/05/exploiting-python-pickle/  
+
