@@ -18,6 +18,6 @@ Next we will go through some of the most important secure practices in coding.
 
 ## Avoid Security by Obscurity
 
-## Fail Securely
+## Fail Securely
 
 ## Positive Security
