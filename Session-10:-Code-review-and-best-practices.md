@@ -10,6 +10,11 @@ Next we will go through some of the most important secure practices in coding.
 
 ## Keep Security Simple
 
+Keep it simple: small footprint, few dependencies, no fancy hacks
+Complexity makes security easy to ignore and fail. If there are too many separate tools and processes included in properly securing a function, they won’t all be followed
+* Reuse components that you know to be trusted.
+* Avoid complex architecture and coding with double negatives (more at OWASP).
+
 ## Defense in Depth
 
 ## Threat Modelling
