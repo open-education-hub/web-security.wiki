@@ -4,13 +4,15 @@ In this session we will review code, repair the ugly and create the good.
 
 One of the goals of regular code review is to fix mistakes, improve code quality and identify missing best practices. Security code review adds the spotting of missing secure coding practices. These are also known as software defences or countermeasures (in Threat Modelling). 
 
-Next we will go through some of the most important secure practices in coding.
+Next we will go shortly through some of the most important secure practices in coding.
 
-## Secure by Design
+## KISS principle
 
-## Keep Security Simple
+In layman terms this is the _Keep It Simple, Stupid_ principle because the likelihood of a greater number of vulnerabilities increases with the complexity of the software architectural design and code.
 
-Keep it simple: small footprint, few dependencies, no fancy hacks.
+By keeping the software design and implementation details simple, the attack-ability or attack surface of the software is reduced.
+
+So, keeep it simple: small footprint, few dependencies, no fancy hacks.
 
 Complexity makes security easy to ignore and fail. If there are too many separate tools and processes included in properly securing a function, they won’t all be followed
 * Reuse components that you know to be trusted.
@@ -25,11 +27,40 @@ The principle of defense in depth is all about structuring our defense in multip
 The idea behind defense in depth is that if one security layer fails, another one will be there to stand against subsequent attacks which passed through the cracks of the first layer. How many layers and which tools are required are different from case to case.
 
 ## Threat Modelling
+Determining the greatest threats and risks posed by your applications is a fundamental part of secure code. You most likely won’t be able to fix all issues immediately, all the time, so identifying your most valuable assets and the most severe vulnerabilities will tell you what needs to get fixed and how quickly.
+Further reading: [Guide to Threat Modelling](https://docs.microsoft.com/en-us/previous-versions/msp-n-p/ff648644(v=pandp.10)?redirectedfrom=MSDN)
 
 ## Least Privilege
 
-## Avoid Security by Obscurity
+A security principle in which a person or process is given only the minimum level of access rights (privileges) that is necessary for that person or process to complete an assigned operation. This right must be given only for a minimum amount of time that is necessary to complete the operation.
+
+Limits the damage in case of exploited vulnerability.
+
+In order to apply this principle, proper granularity of privileges and permissions should be established.
 
 ## Fail Securely
 
+A security principle that aims to maintaining confidentiality, integrity and availability by defaulting to a secure state, rapid recovery of software resiliency upon design or implementation failure. In the context of software security, fail secure is commonly used interchangeably with fail safe, which comes from physical security terminology.
+
+Unless a subject is given explicit access to an object, it should be denied access to that object, aka Fail Safe Defaults.
+
+Bruce Schneier wrote it perfectly: “ When an ATM fails, it shuts down; it doesn’t spew money out its slot.”
+You must live with the fact that failure is unavoidable and your application will eventually fail. And so, prepare for that time and when it fails make sure it does so without spilling out sensitive data.
+
+* Ensuring that least privilege is applied will help in failing securely by denying unauthenticated access.
+* If there is an error processing the login information, make sure your application doesn’t disclose any more information than a generic error.
+* Always log the failure for further analysis to understand the error strategy and see what improvements can be made. !Without logging sensitive information!
+
+## Separation of Duties
+
+Also known as the compartmentalization principle, or separation of privilege, separation of duties is a security principle which states that the successful completion of a single task is dependent upon two or more conditions that need to be met and just one of the conditions will be insufficient in completing the task by itself.
+
+## Weakest Link
+
+This security principle states that the resiliency of your software against hacker attempts will depend heavily on the protection of its weakest components, be it the code, service or an interface.
+
 ## Positive Security
+
+You must decide what is allowed and reject everything else. This is also known as whitelisting. Never use blacklisting, as you may overlook something.
+* Never trust user input !a common theme in these practices and one not to be ignored!
+* To keep in line with the earlier practice of keeping security simple, be sure to use a whitelisting solution that will be easy for admins.
