@@ -49,7 +49,7 @@ You must live with the fact that failure is unavoidable and your application wil
 
 * Ensuring that least privilege is applied will help in failing securely by denying unauthenticated access.
 * If there is an error processing the login information, make sure your application doesn’t disclose any more information than a generic error.
-* Always log the failure for further analysis to understand the error strategy and see what improvements can be made. !Without logging sensitive information!
+* Always log the failure for further analysis to understand the error strategy and see what improvements can be made. _**!Without logging sensitive information!**_
 
 ## Separation of Duties
 
@@ -62,5 +62,5 @@ This security principle states that the resiliency of your software against hack
 ## Positive Security
 
 You must decide what is allowed and reject everything else. This is also known as whitelisting. Never use blacklisting, as you may overlook something.
-* Never trust user input !a common theme in these practices and one not to be ignored!
+* Never trust user input  _**!a common theme in these practices and one not to be ignored!**_
 * To keep in line with the earlier practice of keeping security simple, be sure to use a whitelisting solution that will be easy for admins.
