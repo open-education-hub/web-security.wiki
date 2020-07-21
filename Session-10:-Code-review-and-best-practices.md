@@ -94,3 +94,5 @@ When software is architected using the open design concept, the review of the de
 If the details of the mechanism leaks then it is a catastrophic failure for all the users at once.
 
 If the secrets are abstracted from the mechanism, e.g. inside a key, then leakage of a key affects only one user.
+
+
