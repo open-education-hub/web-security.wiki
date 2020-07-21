@@ -64,3 +64,33 @@ This security principle states that the resiliency of your software against hack
 You must decide what is allowed and reject everything else. This is also known as whitelisting. Never use blacklisting, as you may overlook something.
 * Never trust user input  _**!a common theme in these practices and one not to be ignored!**_
 * To keep in line with the earlier practice of keeping security simple, be sure to use a whitelisting solution that will be easy for admins.
+
+## Leveraging Existing Components
+
+This is a security principle that focuses on ensuring that the attack surface is not increased and no new vulnerabilities are introduced by promoting the reuse of existing software components, code and functionality.
+
+## Complete Mediation
+
+A security principle that ensures that authority is not circumvented in subsequent requests of an object by a subject, by checking for authorization (rights and privileges) upon every request for the object.
+
+In other words, the access requests by a subject for an object is completely mediated every time.
+
+“All accesses to objects must be checked to ensure that they are allowed.”
+
+Performance v/s Security issue:
+
+Results of access check are often cached
+What if permissions have changed since the last check?
+Mechanisms to invalidate or flush caches after a change are often missing
+
+## Open Design
+
+The open design security principle states that the implementation details of the design should be independent of the design itself, which can remain open, unlike in the case of security by obscurity wherein the security of the software is dependent upon the obscuring of the design itself.
+
+When software is architected using the open design concept, the review of the design itself will not result in the compromise of the safeguards in the software.
+
+“The security of a mechanism should not depend on the secrecy of its design or implementation.”
+
+If the details of the mechanism leaks then it is a catastrophic failure for all the users at once.
+
+If the secrets are abstracted from the mechanism, e.g. inside a key, then leakage of a key affects only one user.
