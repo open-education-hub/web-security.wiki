@@ -113,7 +113,21 @@ while (iter.hasNext()) {
 ```
 
 Remediation:
+
 Unvalidated input vulnerabilities can be prevented either by accepting the valid data and rejecting
 every thing else such as creating whitelist of the legitimate input characters or cleaning the input or
 reject the entire input.
+
+* Rejecting the input:
+
+ The following code is used as whitelist input validation by accepting specific character patterns and
+ rejecting everything else as a part of servlet request call
+
+```java
+String input = request.getParameter("input");
+String characterPattern = "/ [^A-z]/";
+if(! input. matches (characterPattern)){
+  System.out.println(“Invalid Input”);
+}
+```
 
