@@ -115,8 +115,8 @@ while (iter.hasNext()) {
 Remediation:
 
 Unvalidated input vulnerabilities can be prevented either by accepting the valid data and rejecting
-every thing else such as creating whitelist of the legitimate input characters or cleaning the input or
-reject the entire input.
+everything else such as creating a whitelist of the legitimate input characters, cleaning the input or
+rejecting the entire input.
 
 * Rejecting the input:
 
