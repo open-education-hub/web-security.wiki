@@ -149,7 +149,7 @@ The input from the user is sent as part of the response to the client as a refle
 Also the malicious script can be injected in the database as stored form so that whenever the page is accessed the injected
 script is executed, we can have something like `<script>alert(document.cookie)</script>`
 
-```
+```html
 <input name="input_name1" value="input_value"/>
 ```
 
