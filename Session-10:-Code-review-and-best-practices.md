@@ -103,8 +103,10 @@ provided by the client in an iterator and responds back to client with the attac
 leads to reflected XSS vulnerability when the request.getParameteNames method was called.
 The following sample code illustrates the unvalidated input vulnerability.
 
-`Iterator iter = request.getParameterNames ();
+```java
+Iterator iter = request.getParameterNames ();
 While (iter.hasNext ()) {
 String paramName = (String) iter.next ();
 out.println (paramName +request.getParameter (paramName));
-}`
+}
+```
