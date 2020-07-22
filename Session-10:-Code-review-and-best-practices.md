@@ -111,7 +111,7 @@ DO use known good algorithms provided by your framework (AES-256, PBKDF2).
 
 DO encrypt data at rest and in transit.
 
-## EXAMPLES
+## EXAMPLES 
 
 ### Input Validation Flaws 
 
@@ -193,3 +193,12 @@ So, on the backend side (assuming a jsp page with a html form is served) we shou
 <input name="input_name2" value="${fn:escapeXml(input_value)}">
 ```
 where `input_value` would be the value received by the server through the form in the POST request and then sent back to the client through a jsp page that spills it into html.
+
+## RULES AND EXAMPLES
+
+[Never hard code sensitive information](https://wiki.sei.cmu.edu/confluence/display/java/MSC03-J.+Never+hard+code+sensitive+information)
+
+
+You can look here for further reading and more good vs bad examples in Java
+https://wiki.sei.cmu.edu/confluence/display/java/SEI+CERT+Oracle+Coding+Standard+for+Java 
+
