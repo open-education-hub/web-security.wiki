@@ -167,10 +167,10 @@ Use an encoding function - scripting tags in all dynamic content are replaced wi
 For example the following characters are reserved in HTML and must be replaced with their corresponding HTML entities,
 thus avoiding to be be wrongfully interpreted as markup.
 
-* " is replaced with &quot;
-* & is replaced with &amp;
-* < is replaced with &lt;
-* > is replaced with &gt;
+* `"` is replaced with `&quot;`
+* `&` is replaced with `&amp;`
+* `<` is replaced with `&lt;`
+* `>` is replaced with `&gt;`
 
 So, on the backend side (assuming a jsp page with a html form is served) we should have:
 ```html
