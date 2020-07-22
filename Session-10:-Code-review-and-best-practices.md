@@ -95,6 +95,22 @@ If the details of the mechanism leaks then it is a catastrophic failure for all 
 
 If the secrets are abstracted from the mechanism, e.g. inside a key, then leakage of a key affects only one user.
 
+## Get Your Cryptography Right
+
+When done incorrectly, cryptography is a waste. Making common cryptographic mistakes leads to disaster when good attackers figure out what you’re doing. Here are some do’s and don’ts for cryptography:
+
+DON’T store cryptographic keys in the same place as the data it encrypts.
+
+DON’T hard code cryptographic keys in the code.
+
+DO use secure key vaults to store cryptographic keys (Vault, AWS KMS, and Azure Key Vault).
+
+DON’T create your own cryptographic algorithms or use broken algorithms.
+
+DO use known good algorithms provided by your framework (AES-256, PBKDF2).
+
+DO encrypt data at rest and in transit.
+
 ## EXAMPLES
 
 ### Input Validation Flaws 
@@ -136,7 +152,7 @@ if(!input.matches(characterPattern)){
 * Cleaning the input:
 
 The following code is used as input validation by accepting the input and cleaning the malicious
-charcters by replacing with a space.
+characters by replacing with a space.
 
 ```java
 String filterPattern = "[<>{}\\[\\];\\&]";
