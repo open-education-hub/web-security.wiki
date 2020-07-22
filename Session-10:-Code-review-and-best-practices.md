@@ -96,3 +96,15 @@ If the details of the mechanism leaks then it is a catastrophic failure for all 
 If the secrets are abstracted from the mechanism, e.g. inside a key, then leakage of a key affects only one user.
 
 ## GOOD VS BAD examples
+
+Imagine we have a web application. An attacker enters malicious data through HTML form of the input fields of
+the application. The following code is vulnerable because the application accepts the values
+provided by the client in an iterator and responds back to client with the attacker’s script which
+leads to reflected XSS vulnerability when the request.getParameteNames method was called.
+The following sample code illustrates the unvalidated input vulnerability.
+
+`Iterator iter = request.getParameterNames ();
+While (iter.hasNext ()) {
+String paramName = (String) iter.next ();
+out.println (paramName +request.getParameter (paramName));
+}`
