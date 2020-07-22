@@ -95,4 +95,4 @@ If the details of the mechanism leaks then it is a catastrophic failure for all 
 
 If the secrets are abstracted from the mechanism, e.g. inside a key, then leakage of a key affects only one user.
 
-
+## GOOD VS BAD examples
