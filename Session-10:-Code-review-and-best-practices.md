@@ -97,6 +97,8 @@ If the secrets are abstracted from the mechanism, e.g. inside a key, then leakag
 
 ## EXAMPLES
 
+### Input Validation Flaws 
+
 Imagine we have a web application. An attacker enters malicious data through HTML form of the input fields of
 the application. The following code is vulnerable because the application accepts the values
 provided by the client in an iterator and responds back to client with the attacker’s script which
@@ -141,3 +143,37 @@ String filterPattern = "[<>{}\\[\\];\\&]";
 String inputStr = s.replaceAll(filterPattern," ");
 ```
 
+### Cross-Site Scripting Vulnerability
+
+The input from the user is sent as part of the response to the client as a reflected script which can lead to a phishing attack. 
+Also the malicious script can be injected in the database as stored form so that whenever the page is accessed the injected
+script is executed, we can have something like `<script>alert(document.cookie)</script>`
+
+```
+<input name="input_name1" value="input_value"/>
+```
+
+Imagine an attacker would make a POST request with a form that has that input with a value of `asfg"><script>alert(1)</script>`
+
+Remediation:
+
+To prevent XSS attacks, it is important to focus on the areas where application code returns output to
+a user (client). It is important to identify calls that require output to be encoded.
+Encoding is generally done directly before a web application or client-side script displays the data, 
+and many programming languages have built-in functions or libraries which provide this encoding
+(in this context, also called quoting or escaping).
+
+Use an encoding function - scripting tags in all dynamic content are replaced with codes in a chosen character set. 
+For example the following characters are reserved in HTML and must be replaced with their corresponding HTML entities,
+thus avoiding to be be wrongfully interpreted as markup.
+
+" is replaced with &quot;
+& is replaced with &amp;
+< is replaced with &lt;
+> is replaced with &gt;
+
+So, on the backend side (assuming a jsp page with a html form is served) we should have:
+```html
+<input name="input_name2" value="${fn:escapeXml(input_value)}">
+```
+where `input_value` would be the value received by the server through the form in the POST request and then sent back to the client through a jsp page that spills it into html.
