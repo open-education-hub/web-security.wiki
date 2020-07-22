@@ -126,8 +126,18 @@ reject the entire input.
 ```java
 String input = request.getParameter("input");
 String characterPattern = "/ [^A-z]/";
-if(! input. matches (characterPattern)){
+if(!input.matches(characterPattern)){
   System.out.println(“Invalid Input”);
 }
+```
+
+* Cleaning the input:
+
+The following code is used as input validation by accepting the input and cleaning the malicious
+charcters by replacing with a space.
+
+```java
+String filterPattern = "[<>{}\\[\\];\\&]";
+String inputStr = s.replaceAll(filterPattern," ");
 ```
 
