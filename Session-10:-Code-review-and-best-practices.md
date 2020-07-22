@@ -196,7 +196,7 @@ So, on the backend side (assuming a jsp page with a html form is served) we shou
 ```
 where `input_value` would be the value received by the server through the form in the POST request and then sent back to the client through a jsp page that spills it into html.
 
-## MORE EXMAPLES of GOOD vs BAD code in Java
+## _**More Examples of GOOD vs BAD code in Java**_
 
 [Never hard code sensitive information](https://wiki.sei.cmu.edu/confluence/display/java/MSC03-J.+Never+hard+code+sensitive+information)
 
