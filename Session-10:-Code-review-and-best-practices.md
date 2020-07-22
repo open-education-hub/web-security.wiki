@@ -215,7 +215,7 @@ where `input_value` would be the value received by the server through the form i
 [Do not use an empty infinite loop](https://wiki.sei.cmu.edu/confluence/display/java/MSC01-J.+Do+not+use+an+empty+infinite+loop)
 
 
-You can look here for further reading and more good vs bad examples in Java or other languages like C, C++, Perl, Android
+You can look here for further reading and more **_good_** vs _**bad**_ examples in Java or other languages like C, C++, Perl, Android
 [Secure Coding Standard for Java](https://wiki.sei.cmu.edu/confluence/display/java/SEI+CERT+Oracle+Coding+Standard+for+Java)
 
 [CERT Secure Coding](https://wiki.sei.cmu.edu/confluence/display/seccode/SEI+CERT+Coding+Standards)
