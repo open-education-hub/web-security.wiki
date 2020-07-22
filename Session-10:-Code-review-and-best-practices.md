@@ -104,9 +104,9 @@ leads to reflected XSS vulnerability when the request.getParameteNames method wa
 The following sample code illustrates the unvalidated input vulnerability.
 
 ```java
-Iterator iter = request.getParameterNames ();
-While (iter.hasNext ()) {
-String paramName = (String) iter.next ();
-out.println (paramName +request.getParameter (paramName));
+Iterator iter = request.getParameterNames();
+while (iter.hasNext()) {
+  String paramName = (String) iter.next();
+  System.out.println(paramName + request.getParameter(paramName));
 }
 ```
