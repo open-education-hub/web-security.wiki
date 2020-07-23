@@ -196,6 +196,44 @@ So, on the backend side (assuming a jsp page with a html form is served) we shou
 ```
 where `input_value` would be the value received by the server through the form in the POST request and then sent back to the client through a jsp page that spills it into html.
 
+## Denial of service
+
+Denial of service vulnerability in the code can be identified in the areas where resource consumption
+or the places where attacker can disrupt the services to the legitimate users. Unreleased Resources
+causes Denial of Service vulnerability. Denial of service attacks cause a Web application to fail by
+causing the application to shut down or by consuming the available resources. Identify the calls like
+System.exit() to prevent from DOS. The exit method forces termination of all threads in the JVM
+which leads to the DOS for the legitimate user.
+
+```java
+Statement stmt = conn.createStatement();
+ResultSet rs = stmt.executeQuery();
+Stmt.close();
+```
+
+The remediation for the above example is to release resources in a finally block. 
+If, the statement objects in the above program won’t be closed frequently then the 
+database will run out of available resources and not be able to execute any more SQL
+queries.
+The above vulnerable program can be rewritten as follows:
+
+```java
+Statement stmt;
+try {
+  stmt = conn.createStatement();
+  stmt.executeQuery();
+}
+finally {
+  if(stmt! = null){
+try{
+  stmt.close();
+} catch(SQLException e) {
+}
+} catch(SQLException e) {
+}
+```
+
+
 ## _**More Examples of GOOD vs BAD code in Java**_
 
 [Never hard code sensitive information](https://wiki.sei.cmu.edu/confluence/display/java/MSC03-J.+Never+hard+code+sensitive+information)
