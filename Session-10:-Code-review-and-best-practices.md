@@ -224,7 +224,7 @@ try {
   stmt.executeQuery();
 }
 finally {
-  if(stmt! = null){
+  if(stmt != null){
 try{
   stmt.close();
 } catch(SQLException e) {
