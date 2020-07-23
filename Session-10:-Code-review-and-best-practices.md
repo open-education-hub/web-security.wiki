@@ -240,11 +240,12 @@ application. The following vulnerable code set the cookie as persistent and stor
 for one hour.
 
 ```java
-Public class SetCookie extends HttpServlet {
+public class SetCookie extends HttpServlet {
    public void doGet () {
        Cookie cookie = new Cookie("Session Cookie” + value);
        cookie.setMaxAge (3600);
        response.addCookie (cookie);
+   }
 }
 ```
 The cookie values life time should be small time period and should be encrypted with efficient
