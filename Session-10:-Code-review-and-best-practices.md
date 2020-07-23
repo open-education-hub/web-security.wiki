@@ -233,6 +233,22 @@ try{
 }
 ```
 
+##  Improper Cookie Management
+
+Improper Cookie management leads to cookie poisoning and privilege escalation vulnerabilities in the
+application. The following vulnerable code set the cookie as persistent and stored in the local system
+for one hour.
+
+```java
+Public class SetCookie extends HttpServlet {
+   public void doGet () {
+       Cookie cookie = new Cookie("Session Cookie” + value);
+       cookie.setMaxAge (3600);
+       response.addCookie (cookie);
+}
+```
+The cookie values life time should be small time period and should be encrypted with efficient
+algorithms so that it can’t be readable by anyone
 
 ## _**More Examples of GOOD vs BAD code in Java**_
 
