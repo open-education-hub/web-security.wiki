@@ -295,11 +295,28 @@ The server's response contains:
 * The length of the data
 * The actual data
 
+# Tools
+
+## Postman
+
+Postman is a tool through which you can send HTTP requests. It can automate tests and integrate them into CI/CD pipeline. You can simulate endpoints to test without having to set up a backend. It can also monitor certain endpoints to check their health and performance. [[4]](https://www.postman.com/)
+
+## HTTPie
+
+HTTPie is also used to send HTTP requests. It can be used in the terminal, instead of utilities such as **curl** and **wget**. It has an easy syntax, comes with highlighting and JSON support. [[5]](https://httpie.io/)
+
+## Hoppscotch
+
+Hoppscotch is a tool that you can use from your browser or as a browser extension to quickly test certain endpoints. It also supports MQTT or GraphQL requests. [[6]](https://hoppscotch.io/)
+
 # Resources
 
 * [1] https://skorks.com/2010/05/what-every-developer-should-know-about-urls/ 
 * [2] https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods
 * [3] https://owasp.org/www-project-top-ten/
+* [4] https://www.postman.com/
+* [5] https://httpie.io/
+* [6] https://hoppscotch.io/
 
 # Exercises
 
