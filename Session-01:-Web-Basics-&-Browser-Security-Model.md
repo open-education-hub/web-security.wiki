@@ -91,7 +91,7 @@ XHR is a JavaScript object that is used to transfer data between a web browser a
 
 XHR is often used to request and receive data for the purpose of modifying a web page.
 
-Despite the XML and Http in the name, XHR is used with other protocols than HTTP, and the data can be of many different types like HTML, CSS, XML, JSON, and plain text.
+Despite the XML and HTTP in the name, XHR is used with other protocols than HTTP, and the data can be of many different types like HTML, CSS, XML, JSON, and plain text.
 
 The XHR Object is a Web Developers Dream, because you can:
 
@@ -129,7 +129,7 @@ Special characters are encoded as hex:
 
 ## Browser
 
-A web browser (commonly referred to as a browser) is a software application for accessing information on the World Wide Web. When a user requests a web page from a particular website, the web browser retrieves the necessary content from a web server and then displays the page on the screen.
+A web browser (commonly referred to as a browser) is a software application for accessing the information on the World Wide Web. When a user requests a web page from a particular website, the web browser retrieves the necessary content from a web server and then displays the page on the screen.
 
 A list of Web Browsers: Google Chrome, Mozilla Firefox, Edge, Internet Explorer, Safari, Opera, Netscape, etc.
 
@@ -160,7 +160,7 @@ The Document Object Model connects web pages to scripts or programming languages
 
 Object-oriented interface used to read and write docs
 * Web page in HTML in structured data
-* DOM provides representation of this hierarchy
+* DOM provides a representation of this hierarchy
 
 The DOM represents a document with a logical tree. Each branch of the tree ends in a node, and each node contains objects. DOM methods allow programmatic access to the tree. With them, you can change the document's structure, style, or content.
 
@@ -175,12 +175,12 @@ Every element within your document is an object: <head> tag, <body> tag, etc. ar
 
 We can introduce nodes - all objects are nodes. We can change the nodes, we can interact with them, create Animations, validations, etc.
 
-The Document interface represents any web page loaded in the browser and serves as an entry point into the web page's content, which is the DOM tree. The DOM tree includes elements such as <body> and <table>, among many others. It provides functionality globally to the document, like how to obtain the page's URL and create new elements in the document.
+The Document interface represents any web page loaded in the browser and serves as an entry point into the web page's content, which is the DOM tree. The DOM tree includes elements such as body and table, among many others. It provides functionality globally to the document, like how to obtain the page's URL and create new elements in the document.
 
 **DOM**
 * Object-oriented interface used to read and write docs
 * Web page in HTML is structured data
-* DOM provides representation of this hierarchy
+* DOM provides a representation of this hierarchy
 
 **Examples**
 * Properties: document.alinkColor, document.URL, document.forms[ ], document.links[], document.anchors[ ]
@@ -188,7 +188,7 @@ The Document interface represents any web page loaded in the browser and serves 
 
 **Includes Browser Object Model (BOM)**
 * window, document, frames[], history, location, navigator (type
-and version of browser)
+and version of the browser)
 
 ## MIME (Multipurpose Internet Mail Extensions)
 
@@ -204,7 +204,7 @@ MIME is a specification for the format of non-text e-mail attachments that allow
 
 ![ComponentsBrowserSecurityPolicy](https://drive.google.com/uc?export=view&id=1L6qROHKPMnUay-TfhDev5jFUIMUTQBiv)
 
-**Same-Origin Policy **
+**Same-Origin Policy**
 * backbone of web security today
 * is how the browser restricts a number of security-critical features:
     * What domains you can contact via XMLHttpRequest
