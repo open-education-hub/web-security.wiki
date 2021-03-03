@@ -141,8 +141,8 @@ When performing an SQL injection UNION attack, there are two effective methods t
 
 The first method involves injecting a series of `ORDER BY` clauses and incrementing the specified column index until an error occurs. For example, assuming the injection point is a quoted string within the `WHERE` clause of the original query, you would submit:
 
-`' ORDER BY 1--`
-`' ORDER BY 2--`
+`' ORDER BY 1--`<br/>
+`' ORDER BY 2--`<br/>
 `' ORDER BY 3--`
 
 etc.
@@ -155,8 +155,8 @@ The application might actually return the database error in its HTTP response, o
 
 The second method involves submitting a series of `UNION SELECT` payloads specifying a different number of null values:
 
-`' UNION SELECT NULL--`
-`' UNION SELECT NULL,NULL--`
+`' UNION SELECT NULL--`<br/>
+`' UNION SELECT NULL,NULL--`<br/>
 `' UNION SELECT NULL,NULL,NULL--`
 
 etc.
@@ -184,9 +184,9 @@ The reason for performing an SQL injection UNION attack is to be able to retriev
 
 Having already determined the number of required columns, you can probe each column to test whether it can hold string data by submitting a series of `UNION SELECT` payloads that place a string value into each column in turn. For example, if the query returns four columns, you would submit:
 
-`' UNION SELECT 'a',NULL,NULL,NULL--`
-`' UNION SELECT NULL,'a',NULL,NULL--`
-`' UNION SELECT NULL,NULL,'a',NULL--`
+`' UNION SELECT 'a',NULL,NULL,NULL--`<br/>
+`' UNION SELECT NULL,'a',NULL,NULL--`<br/>
+`' UNION SELECT NULL,NULL,'a',NULL--`<br/>
 `' UNION SELECT NULL,NULL,NULL,'a'--`
 
 If the data type of a column is not compatible with string data, the injected query will cause a database error, such as:
@@ -311,7 +311,7 @@ This query is vulnerable to SQL injection, but the results from the query are no
 
 This behavior is enough to be able to exploit the blind SQL injection vulnerability and retrieve information by triggering different responses conditionally, depending on an injected condition. To see how this works, suppose that two requests are sent containing the following `TrackingId` cookie values in turn:
 
-`xyz' AND '1'='1`
+`xyz' AND '1'='1`<br/>
 `xyz' AND '1'='2`
 
 The first of these values will cause the query to return results, because the injected `AND '1'='1` condition is true, and so the "Welcome back" message will be displayed. Whereas the second value will cause the query to not return any results, because the injected condition is false, and so the "Welcome back" message will not be displayed. This allows us to determine the answer to any single injected condition, and so extract data one bit at a time.
@@ -337,6 +337,7 @@ Eventually, we send the following input, which returns the "Welcome back" messag
 We can continue this process to systematically determine the full password for the `Administrator` user.
 
 **NOTE:**
+
 The `SUBSTRING` function is called `SUBSTR` on some types of database. For more details, see the [SQL injection cheat sheet](https://portswigger.net/web-security/sql-injection/cheat-sheet)
 
 ### TASK
